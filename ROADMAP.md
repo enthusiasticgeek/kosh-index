@@ -45,6 +45,27 @@ including each package's hardware/API-verification caveats).
 | [vectorcalc](https://github.com/enthusiasticgeek/vani-vectorcalc) | 0.1.4 | Vector calculus: gradient/divergence/curl/Laplacian (2D/3D, central differences), double/triple/line integrals via nested reuse of calculus's integrate_simpson; composed checks for curl(grad f)=0 and the 2D divergence theorem |
 | [discrete](https://github.com/enthusiasticgeek/vani-discrete) | 0.1.3 | Graph algorithms (Floyd-Warshall, Kosaraju SCC, Edmonds-Karp max-flow/min-cut, Kuhn's bipartite matching, greedy coloring) and combinatorics enumeration (permutations, combinations, subsets, partition counting), own adjacency-matrix encoding |
 | [interval](https://github.com/enthusiasticgeek/vani-interval) | 0.1.4 | Rigorous interval arithmetic (core arithmetic, elementary functions, set ops, interval-bisection root-finding returning every surviving candidate bracket) and first-order error propagation (single-var, n-var independent/covariance, closed-form sum/product/quotient shortcuts) |
+| [aes](https://github.com/enthusiasticgeek/vani-aes) | 0.2.0 | AES-128 (FIPS-197) encrypt/decrypt incl. a bitsliced constant-time S-box, RFC 3394 key wrap, AES-CMAC (RFC 4493) |
+| [chacha20_poly1305](https://github.com/enthusiasticgeek/vani-chacha20-poly1305) | 0.2.1 | ChaCha20, Poly1305 and the ChaCha20-Poly1305 AEAD (RFC 8439), one-shot and streaming |
+| [crypto_hash](https://github.com/enthusiasticgeek/vani-crypto-hash) | 0.3.1 | SHA-256, SHA-512, SHA-1 (FIPS 180-4), one-shot and streaming |
+| [curve25519](https://github.com/enthusiasticgeek/vani-curve25519) | 0.2.0 | GF(2^255-19) field, X25519 (RFC 7748), Ed25519 (RFC 8032) |
+| [p256](https://github.com/enthusiasticgeek/vani-p256) | 0.1.0 | NIST P-256 (secp256r1) ECDH: Montgomery field arithmetic, complete formulas, ladder, peer-point validation |
+| [slhdsa](https://github.com/enthusiasticgeek/vani-slhdsa) | 0.1.0 | SLH-DSA-SHA2-128s (FIPS 205) post-quantum signature verification |
+| [csprng](https://github.com/enthusiasticgeek/vani-csprng) | 0.1.0 | Hash-based (SHA-256) CSPRNG: reseed, generate, ratchet |
+| [pki](https://github.com/enthusiasticgeek/vani-pki) | 0.2.0 | Raw public-key trust (compile-time-pinned key, no X.509/CA chain) |
+| [tls13](https://github.com/enthusiasticgeek/vani-tls13) | 0.1.0 | TLS 1.3 handshake + record layer (CHACHA20_POLY1305_SHA256, X25519, Ed25519, RFC 7250 raw public keys) |
+| [ssh](https://github.com/enthusiasticgeek/vani-ssh) | 0.1.0 | SSH-2.0 transport + userauth + connection (curve25519-sha256, ssh-ed25519, chacha20-poly1305@openssh.com), verified against OpenSSH |
+| [netstack](https://github.com/enthusiasticgeek/vani-netstack) | 0.7.0 | Hardware-agnostic network stack: packet filter, ARP, IPv4, UDP, TCP, DHCP, DNS |
+| [http](https://github.com/enthusiasticgeek/vani-http) | 0.1.0 | Minimal HTTP/1.1 request/response build + parse (Content-Length framing, no chunked) |
+| [mqtt](https://github.com/enthusiasticgeek/vani-mqtt) | 0.2.0 | Minimal MQTT v3.1.1 build + parse, QoS 0/1/2 |
+| [ieee80211](https://github.com/enthusiasticgeek/vani-ieee80211) | 0.1.0 | IEEE 802.11 management-frame build/parse (probe, auth, association) and the WPA2-PSK/CCMP RSN IE |
+| [crc](https://github.com/enthusiasticgeek/vani-crc) | 0.1.0 | CRC32 (IEEE 802.3/zlib, reflected) |
+| [galois](https://github.com/enthusiasticgeek/vani-galois) | 0.1.0 | Generic GF(2^m) arithmetic (caller-supplied degree and polynomial) + binary BCH encoder/decoder |
+| [gpio](https://github.com/enthusiasticgeek/vani-gpio) | 0.1.0 | SoC-agnostic GPIO pull-mode contract (none/down/up) |
+| [rpi-mmio](https://github.com/enthusiasticgeek/vani-rpi-mmio) | 0.1.0 | Compile-time-checked Raspberry Pi MMIO register-address constants (DHDL `#[mmio]`) |
+| [bignum](https://github.com/enthusiasticgeek/vani-bignum) | 0.2.1 | Arbitrary-precision integers and rationals |
+| [symbolic](https://github.com/enthusiasticgeek/vani-symbolic) | 0.7.1 | Expression trees, simplification, symbolic differentiation/integration, equation solving, factorization |
+| [ml](https://github.com/enthusiasticgeek/vani-ml) | 0.6.1 | Classical ML (regression, k-means, metrics), autodiff, neural networks |
 
 ## Already covered by vani-compiler builtins (no package needed)
 

@@ -548,6 +548,298 @@ ml = { registry = "kosh", version = "^0.6" }
 
 ---
 
+## aes
+
+**Version:** 0.2.0 &nbsp;|&nbsp; **Deps:** none
+
+AES-128 (FIPS-197), pure vani, hardware-agnostic and heap-free -- fixed-size array parameters, no allocator, no extern "C" dependency. Block cipher (encrypt AND decrypt -- decrypt added new, since every prior consumer only ever needed CTR-mode/CBC-MAC encryption) plus RFC 3394 AES Key Wrap/Unwrap and RFC 4493 AES-CMAC, built on the same block cipher; constant-time bitsliced S-box. Extracted from DhruvaOS's own encrypt-only implementation so any consumer can share one implementation.
+
+- **Repository:** [enthusiasticgeek/vani-aes](https://github.com/enthusiasticgeek/vani-aes)
+- **Checksum (0.1.0):** `03e122df…14649c`
+- **Checksum (0.2.0):** `dbb79920…4c138f`
+
+```toml
+[deps]
+aes = { registry = "kosh", version = "^0.2" }
+```
+
+---
+
+## chacha20_poly1305
+
+**Version:** 0.2.1 &nbsp;|&nbsp; **Deps:** none
+
+ChaCha20 (RFC 8439), Poly1305, and the ChaCha20-Poly1305 AEAD construction, pure vani, hardware-agnostic and heap-free -- fixed-size array parameters, no allocator, no extern "C" dependency, one-shot (512-byte cap) and unbounded-length streaming APIs. Extracted from DhruvaOS's Pi 1 kernel (the only crypto primitive in the roadmap with no Pi 4/5-side counterpart to extract from).
+
+- **Repository:** [enthusiasticgeek/vani-chacha20-poly1305](https://github.com/enthusiasticgeek/vani-chacha20-poly1305)
+- **Checksum (0.2.0):** `a3002ef1…cc61f7`
+- **Checksum (0.2.1):** `4aa19e37…636003`
+
+```toml
+[deps]
+chacha20_poly1305 = { registry = "kosh", version = "^0.2" }
+```
+
+---
+
+## crypto_hash
+
+**Version:** 0.3.1 &nbsp;|&nbsp; **Deps:** none
+
+SHA-256, SHA-512, and SHA-1 (FIPS 180-4), pure vani, hardware-agnostic and heap-free -- fixed-size array parameters, no allocator, no extern "C" dependency, one-shot and unbounded-length streaming APIs. Extracted from DhruvaOS's Pi 4/5 port so any consumer can share one implementation. SHA-1 added for legacy-protocol interop only (e.g. WPA2-PSK's own PBKDF2/PRF), not recommended for new designs.
+
+- **Repository:** [enthusiasticgeek/vani-crypto-hash](https://github.com/enthusiasticgeek/vani-crypto-hash)
+- **Checksum (0.3.0):** `cae31226…07e7bf`
+- **Checksum (0.3.1):** `d73c4052…8b5f6e`
+
+```toml
+[deps]
+crypto_hash = { registry = "kosh", version = "^0.3" }
+```
+
+---
+
+## curve25519
+
+**Version:** 0.2.0 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash)
+
+field25519 (GF(2^255-19)), X25519 (RFC 7748), and Ed25519 (RFC 8032, unbounded-length msg via streaming SHA-512), pure vani, hardware-agnostic and heap-free. core.vani variant for consumers with a naming conflict. Extracted from DhruvaOS's Pi 4/5 port so any consumer can share one implementation.
+
+- **Repository:** [enthusiasticgeek/vani-curve25519](https://github.com/enthusiasticgeek/vani-curve25519)
+- **Checksum (0.2.0):** `0cda6e3c…575e20`
+
+```toml
+[deps]
+curve25519 = { registry = "kosh", version = "^0.2" }
+```
+
+---
+
+## p256
+
+**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none
+
+NIST P-256 (secp256r1) ECDH, pure vani, heap-free and constant time in secret data: Montgomery field arithmetic on [u32; 8], complete projective addition formulas (Renes-Costello-Batina 2016), Montgomery ladder, mandatory peer-point validation. Written for Bluetooth LE Secure Connections in DhruvaOS.
+
+- **Repository:** [enthusiasticgeek/vani-p256](https://github.com/enthusiasticgeek/vani-p256)
+- **Checksum (0.1.0):** `8ec33fb7…d1c705`
+
+```toml
+[deps]
+p256 = { registry = "kosh", version = "^0.1" }
+```
+
+---
+
+## slhdsa
+
+**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash)
+
+SLH-DSA (NIST FIPS 205) signature verification, parameter set SLH-DSA-SHA2-128s, pure mode -- stateless hash-based post-quantum signatures in pure vani, hardware-agnostic, heap-pointer API. Verified against OpenSSL 3.5. Extracted for DhruvaOS's post-quantum kernel-update signatures.
+
+- **Repository:** [enthusiasticgeek/vani-slhdsa](https://github.com/enthusiasticgeek/vani-slhdsa)
+- **Checksum (0.1.0):** `323138ea…0fade2`
+
+```toml
+[deps]
+slhdsa = { registry = "kosh", version = "^0.1" }
+```
+
+---
+
+## csprng
+
+**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash)
+
+A minimal hash-based (SHA-256) cryptographic pseudo-random generator, pure vani, hardware-agnostic and heap-free -- fixed-size array parameters, no allocator, no extern "C" dependency. Reseed-then-generate-then-ratchet construction (Fortuna-style forward secrecy via a fixed-array state, not a NIST SP 800-90A DRBG). Extracted from DhruvaOS's WPA2 4-way-handshake work (SNonce/ANonce generation needs real random bytes; this package supplies the hash-based conditioning logic, deliberately separate from any board-specific hardware entropy source that feeds it).
+
+- **Repository:** [enthusiasticgeek/vani-csprng](https://github.com/enthusiasticgeek/vani-csprng)
+- **Checksum (0.1.0):** `591473d6…92b625`
+
+```toml
+[deps]
+csprng = { registry = "kosh", version = "^0.1" }
+```
+
+---
+
+## pki
+
+**Version:** 0.2.0 &nbsp;|&nbsp; **Deps:** none (vendors curve25519)
+
+Raw public-key trust (no X.509/CA chain, a compile-time-pinned key never runtime-settable), pure vani, hardware-agnostic and heap-free. data cap raised to 512 bytes (matches curve25519 v0.2.0). Extracted from DhruvaOS's Pi 4/5 port so any consumer can share one implementation.
+
+- **Repository:** [enthusiasticgeek/vani-pki](https://github.com/enthusiasticgeek/vani-pki)
+- **Checksum (0.2.0):** `80cd874e…ff9ea5`
+
+```toml
+[deps]
+pki = { registry = "kosh", version = "^0.2" }
+```
+
+---
+
+## tls13
+
+**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash, curve25519, chacha20_poly1305)
+
+TLS 1.3 (TLS_CHACHA20_POLY1305_SHA256, X25519, Ed25519, RFC 7250 raw public keys) handshake + record layer, pure vani, hardware-agnostic and heap-free -- fixed-size array parameters, no allocator, no extern "C" dependency. Extracted from DhruvaOS's Pi 4/5 port so any consumer (Pi 1 included) can share one implementation instead of each board keeping its own copy.
+
+- **Repository:** [enthusiasticgeek/vani-tls13](https://github.com/enthusiasticgeek/vani-tls13)
+- **Checksum (0.1.0):** `74353212…0169ff`
+
+```toml
+[deps]
+tls13 = { registry = "kosh", version = "^0.1" }
+```
+
+---
+
+## ssh
+
+**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash, curve25519, chacha20_poly1305)
+
+SSH-2.0 transport + userauth + connection protocol (curve25519-sha256 KEX, ssh-ed25519 host key, chacha20-poly1305@openssh.com, publickey auth), pure vani, hardware-agnostic, heap-pointer API. Extracted for DhruvaOS's Pi 1 kernel, verified against a real OpenSSH client.
+
+- **Repository:** [enthusiasticgeek/vani-ssh](https://github.com/enthusiasticgeek/vani-ssh)
+- **Checksum (0.1.0):** `5dd2a272…10fd40`
+
+```toml
+[deps]
+ssh = { registry = "kosh", version = "^0.1" }
+```
+
+---
+
+## netstack
+
+**Version:** 0.7.0 &nbsp;|&nbsp; **Deps:** none
+
+Hardware-agnostic network protocol stack (packet filter, ARP, IPv4, UDP, TCP, DHCP -- growing incrementally), pure vani, heap-free. Every stateful subsystem is a plain value-type struct threaded through pure functions, no persistent extern state inside the package -- each board keeps its own storage and round-trips it through. Extracted from DhruvaOS's Pi 1/Pi 4/5 ports so any consumer, including future non-RPi boards, can share one implementation. v0.6.0: packet filter + ARP + IPv4 (standalone 20-byte header codec) + UDP (streaming checksum, 8-byte header codec) + DHCP (BOOTP header/options build-parse + 4-slot server lease table) + TCP (standalone 20-byte header codec + streaming checksum, reusing UDP's own checksum-update accumulator). Networking-generification effort CLOSED -- connection state machines stay board-specific. v0.6.1: packet filter derives its L4 (TCP/UDP port) offset from the IP header's own IHL nibble instead of assuming a fixed 20-byte IP header -- a real packet carrying IP options would otherwise have its port fields misread (protocol audit, 2026-10-03). v0.7.0: DNS -- a single A-record query/response client (RFC 1035), scoped like u-boot's own bare-metal DNS client (net/dns.c): one QTYPE=A/QCLASS=IN query, no CNAME-chain following, no EDNS0, no TC-bit/retry-over-TCP. A server's answer-section name is never dereferenced even when compressed (a leading 0xc0 byte), since a minimal client only needs the record's type/data.
+
+- **Repository:** [enthusiasticgeek/vani-netstack](https://github.com/enthusiasticgeek/vani-netstack)
+- **Checksum (0.6.1):** `9d560cd8…b3d344`
+- **Checksum (0.7.0):** `7a4815a0…f3f0a8`
+
+```toml
+[deps]
+netstack = { registry = "kosh", version = "^0.7" }
+```
+
+---
+
+## http
+
+**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none
+
+Minimal HTTP/1.1 request/response build+parse (GET/POST, headers, Content-Length body framing -- no chunked transfer-encoding), pure vani, hardware-agnostic and heap-free. Operates on a standalone [u8;512] buffer, same bounded-message precedent as DHCP (vani-netstack). Transport-agnostic -- pairs naturally with an existing TLS 1.3 stack for HTTPS, or plain TCP for HTTP.
+
+- **Repository:** [enthusiasticgeek/vani-http](https://github.com/enthusiasticgeek/vani-http)
+- **Checksum (0.1.0):** `7a76085e…f509d6`
+
+```toml
+[deps]
+http = { registry = "kosh", version = "^0.1" }
+```
+
+---
+
+## mqtt
+
+**Version:** 0.2.0 &nbsp;|&nbsp; **Deps:** none
+
+Minimal MQTT v3.1.1 build+parse (CONNECT/CONNACK, PUBLISH/SUBSCRIBE/SUBACK at QoS 0/1/2 -- PUBACK for QoS 1, full PUBREC/PUBREL/PUBCOMP handshake for QoS 2 -- PINGREQ/PINGRESP, DISCONNECT; no retained/will messages, no username/password auth), pure vani, hardware-agnostic and heap-free. Operates on a standalone [u8;512] buffer, same bounded-message precedent as DHCP/HTTP. Transport-agnostic -- pairs with an existing TLS 1.3 stack or plain TCP.
+
+- **Repository:** [enthusiasticgeek/vani-mqtt](https://github.com/enthusiasticgeek/vani-mqtt)
+- **Checksum (0.2.0):** `df8aa4a9…97ffa9`
+
+```toml
+[deps]
+mqtt = { registry = "kosh", version = "^0.2" }
+```
+
+---
+
+## ieee80211
+
+**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none
+
+IEEE 802.11 management-frame build/parse (Probe Request/Response, Open System Authentication, Association Request/Response) and the WPA2-PSK/CCMP RSN Information Element, pure vani, hardware-agnostic and heap-free -- fixed-size array parameters, no allocator, no extern "C" dependency, no RF/USB dependency of any kind. Extracted from DhruvaOS's WPA2 4-way-handshake work: real association with an access point has to complete before EAPOL-Key even starts, a gap the 4-way handshake state machine's own header comment already called out as separately scoped.
+
+- **Repository:** [enthusiasticgeek/vani-ieee80211](https://github.com/enthusiasticgeek/vani-ieee80211)
+- **Checksum (0.1.0):** `fc60dbdb…e93e37`
+
+```toml
+[deps]
+ieee80211 = { registry = "kosh", version = "^0.1" }
+```
+
+---
+
+## crc
+
+**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none
+
+CRC32 (IEEE 802.3/zlib, reflected, poly 0xEDB88320) for the vāṇी compiler. Pure vani, hardware-agnostic, heap-free. Extracted from Dhruva OS's own from-scratch kernelslot_crc32, byte-for-byte compatible with Python's zlib.crc32 and any standard CRC32 implementation.
+
+- **Repository:** [enthusiasticgeek/vani-crc](https://github.com/enthusiasticgeek/vani-crc)
+- **Checksum (0.1.0):** `b53972c6…b06e0d`
+
+```toml
+[deps]
+crc = { registry = "kosh", version = "^0.1" }
+```
+
+---
+
+## galois
+
+**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none
+
+Generic GF(2^m) finite-field arithmetic (caller-supplied degree and primitive polynomial, not hardcoded to one field) plus a binary BCH encoder/decoder with real bit-flip correction built on top. Pure vani, hardware-agnostic, heap-free -- fixed-size array parameters only.
+
+- **Repository:** [enthusiasticgeek/vani-galois](https://github.com/enthusiasticgeek/vani-galois)
+- **Checksum (0.1.0):** `14f5214d…35ddb9`
+
+```toml
+[deps]
+galois = { registry = "kosh", version = "^0.1" }
+```
+
+---
+
+## gpio
+
+**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none
+
+SoC-agnostic GPIO pull-mode contract (none/down/up) -- a board's own driver translates these canonical values to/from its real hardware register encoding, which differs across chip families (and even within the same vendor's own SoC lineup). Extracted from Dhruva OS.
+
+- **Repository:** [enthusiasticgeek/vani-gpio](https://github.com/enthusiasticgeek/vani-gpio)
+- **Checksum (0.1.0):** `920103ac…ef5ca2`
+
+```toml
+[deps]
+gpio = { registry = "kosh", version = "^0.1" }
+```
+
+---
+
+## rpi-mmio
+
+**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none
+
+Reusable, compile-time-checked MMIO register-address constants for Raspberry Pi SoCs, using vani-compiler's DHDL v0.1 #[mmio(size=N)] attribute. Currently covers BCM2835 (Pi 1 Model B / QEMU raspi1ap) and BCM2711 (Pi 4 -- QEMU raspi4b only, not yet verified on real hardware). Extracted from Dhruva OS's kernel_main.vani / kernel_main_rpi4.vani.
+
+- **Repository:** [enthusiasticgeek/vani-rpi-mmio](https://github.com/enthusiasticgeek/vani-rpi-mmio)
+- **Checksum (0.1.0):** `a5d3d631…edeca9`
+
+```toml
+[deps]
+rpi-mmio = { registry = "kosh", version = "^0.1" }
+```
+
+---
+
 ## hello-kosh
 
 **Version:** 0.2.0 &nbsp;|&nbsp; **Deps:** none
