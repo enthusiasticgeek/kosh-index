@@ -53,12 +53,12 @@ including each package's hardware/API-verification caveats).
 | [slhdsa](https://github.com/enthusiasticgeek/vani-slhdsa) | 0.1.0 | SLH-DSA-SHA2-128s (FIPS 205) post-quantum signature verification |
 | [csprng](https://github.com/enthusiasticgeek/vani-csprng) | 0.1.0 | Hash-based (SHA-256) CSPRNG: reseed, generate, ratchet |
 | [pki](https://github.com/enthusiasticgeek/vani-pki) | 0.2.0 | Raw public-key trust (compile-time-pinned key, no X.509/CA chain) |
-| [tls13](https://github.com/enthusiasticgeek/vani-tls13) | 0.1.0 | TLS 1.3 handshake + record layer (CHACHA20_POLY1305_SHA256, X25519, Ed25519, RFC 7250 raw public keys) |
-| [ssh](https://github.com/enthusiasticgeek/vani-ssh) | 0.1.0 | SSH-2.0 transport + userauth + connection (curve25519-sha256, ssh-ed25519, chacha20-poly1305@openssh.com), verified against OpenSSH |
-| [netstack](https://github.com/enthusiasticgeek/vani-netstack) | 0.7.0 | Hardware-agnostic network stack: packet filter, ARP, IPv4, UDP, TCP, DHCP, DNS |
+| [tls13](https://github.com/enthusiasticgeek/vani-tls13) | 0.2.0 | TLS 1.3 handshake + record layer (CHACHA20_POLY1305_SHA256, X25519, Ed25519, RFC 7250 raw public keys) |
+| [ssh](https://github.com/enthusiasticgeek/vani-ssh) | 0.2.0 | SSH-2.0 transport + userauth + connection (curve25519-sha256, ssh-ed25519, chacha20-poly1305@openssh.com), verified against OpenSSH |
+| [netstack](https://github.com/enthusiasticgeek/vani-netstack) | 0.7.1 | Hardware-agnostic network stack: packet filter, ARP, IPv4, UDP, TCP, DHCP, DNS |
 | [http](https://github.com/enthusiasticgeek/vani-http) | 0.1.0 | Minimal HTTP/1.1 request/response build + parse (Content-Length framing, no chunked) |
 | [mqtt](https://github.com/enthusiasticgeek/vani-mqtt) | 0.2.0 | Minimal MQTT v3.1.1 build + parse, QoS 0/1/2 |
-| [ieee80211](https://github.com/enthusiasticgeek/vani-ieee80211) | 0.1.0 | IEEE 802.11 management-frame build/parse (probe, auth, association) and the WPA2-PSK/CCMP RSN IE |
+| [ieee80211](https://github.com/enthusiasticgeek/vani-ieee80211) | 0.2.0 | IEEE 802.11 management-frame build/parse (probe, auth, association) and the WPA2-PSK/CCMP RSN IE |
 | [crc](https://github.com/enthusiasticgeek/vani-crc) | 0.1.0 | CRC32 (IEEE 802.3/zlib, reflected) |
 | [galois](https://github.com/enthusiasticgeek/vani-galois) | 0.1.0 | Generic GF(2^m) arithmetic (caller-supplied degree and polynomial) + binary BCH encoder/decoder |
 | [gpio](https://github.com/enthusiasticgeek/vani-gpio) | 0.1.0 | SoC-agnostic GPIO pull-mode contract (none/down/up) |

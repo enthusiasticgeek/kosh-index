@@ -681,45 +681,48 @@ pki = { registry = "kosh", version = "^0.2" }
 
 ## tls13
 
-**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash, curve25519, chacha20_poly1305)
+**Version:** 0.2.0 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash, curve25519, chacha20_poly1305)
 
 TLS 1.3 (TLS_CHACHA20_POLY1305_SHA256, X25519, Ed25519, RFC 7250 raw public keys) handshake + record layer, pure vani, hardware-agnostic and heap-free -- fixed-size array parameters, no allocator, no extern "C" dependency. Extracted from DhruvaOS's Pi 4/5 port so any consumer (Pi 1 included) can share one implementation instead of each board keeping its own copy.
 
 - **Repository:** [enthusiasticgeek/vani-tls13](https://github.com/enthusiasticgeek/vani-tls13)
 - **Checksum (0.1.0):** `74353212…0169ff`
+- **Checksum (0.2.0):** `1ffea60c…4eda2d`
 
 ```toml
 [deps]
-tls13 = { registry = "kosh", version = "^0.1" }
+tls13 = { registry = "kosh", version = "^0.2" }
 ```
 
 ---
 
 ## ssh
 
-**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash, curve25519, chacha20_poly1305)
+**Version:** 0.2.0 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash, curve25519, chacha20_poly1305)
 
 SSH-2.0 transport + userauth + connection protocol (curve25519-sha256 KEX, ssh-ed25519 host key, chacha20-poly1305@openssh.com, publickey auth), pure vani, hardware-agnostic, heap-pointer API. Extracted for DhruvaOS's Pi 1 kernel, verified against a real OpenSSH client.
 
 - **Repository:** [enthusiasticgeek/vani-ssh](https://github.com/enthusiasticgeek/vani-ssh)
 - **Checksum (0.1.0):** `5dd2a272…10fd40`
+- **Checksum (0.2.0):** `ad5199a2…af6a55`
 
 ```toml
 [deps]
-ssh = { registry = "kosh", version = "^0.1" }
+ssh = { registry = "kosh", version = "^0.2" }
 ```
 
 ---
 
 ## netstack
 
-**Version:** 0.7.0 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.7.1 &nbsp;|&nbsp; **Deps:** none
 
 Hardware-agnostic network protocol stack (packet filter, ARP, IPv4, UDP, TCP, DHCP -- growing incrementally), pure vani, heap-free. Every stateful subsystem is a plain value-type struct threaded through pure functions, no persistent extern state inside the package -- each board keeps its own storage and round-trips it through. Extracted from DhruvaOS's Pi 1/Pi 4/5 ports so any consumer, including future non-RPi boards, can share one implementation. v0.6.0: packet filter + ARP + IPv4 (standalone 20-byte header codec) + UDP (streaming checksum, 8-byte header codec) + DHCP (BOOTP header/options build-parse + 4-slot server lease table) + TCP (standalone 20-byte header codec + streaming checksum, reusing UDP's own checksum-update accumulator). Networking-generification effort CLOSED -- connection state machines stay board-specific. v0.6.1: packet filter derives its L4 (TCP/UDP port) offset from the IP header's own IHL nibble instead of assuming a fixed 20-byte IP header -- a real packet carrying IP options would otherwise have its port fields misread (protocol audit, 2026-10-03). v0.7.0: DNS -- a single A-record query/response client (RFC 1035), scoped like u-boot's own bare-metal DNS client (net/dns.c): one QTYPE=A/QCLASS=IN query, no CNAME-chain following, no EDNS0, no TC-bit/retry-over-TCP. A server's answer-section name is never dereferenced even when compressed (a leading 0xc0 byte), since a minimal client only needs the record's type/data.
 
 - **Repository:** [enthusiasticgeek/vani-netstack](https://github.com/enthusiasticgeek/vani-netstack)
 - **Checksum (0.6.1):** `9d560cd8…b3d344`
 - **Checksum (0.7.0):** `7a4815a0…f3f0a8`
+- **Checksum (0.7.1):** `e33e839d…476c19`
 
 ```toml
 [deps]
@@ -762,16 +765,17 @@ mqtt = { registry = "kosh", version = "^0.2" }
 
 ## ieee80211
 
-**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.2.0 &nbsp;|&nbsp; **Deps:** none
 
 IEEE 802.11 management-frame build/parse (Probe Request/Response, Open System Authentication, Association Request/Response) and the WPA2-PSK/CCMP RSN Information Element, pure vani, hardware-agnostic and heap-free -- fixed-size array parameters, no allocator, no extern "C" dependency, no RF/USB dependency of any kind. Extracted from DhruvaOS's WPA2 4-way-handshake work: real association with an access point has to complete before EAPOL-Key even starts, a gap the 4-way handshake state machine's own header comment already called out as separately scoped.
 
 - **Repository:** [enthusiasticgeek/vani-ieee80211](https://github.com/enthusiasticgeek/vani-ieee80211)
 - **Checksum (0.1.0):** `fc60dbdb…e93e37`
+- **Checksum (0.2.0):** `d477cd97…84e274`
 
 ```toml
 [deps]
-ieee80211 = { registry = "kosh", version = "^0.1" }
+ieee80211 = { registry = "kosh", version = "^0.2" }
 ```
 
 ---
