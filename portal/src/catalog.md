@@ -191,6 +191,22 @@ signal = { registry = "kosh", version = "^0.1" }
 
 ---
 
+## sbc
+
+**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none
+
+Bluetooth SBC (A2DP low-complexity subband codec) encoder and decoder plus mSBC (HFP wideband speech), pure vani, heap-free, integer-only fixed point: caller-owned [i32; 2048] state, generated unrolled filterbanks with symmetry-folded matrices, untrusted-frame validation (sync, spec bitpool limits, length, CRC-8). Interop-tested against BlueZ libsbc; 44.1 kHz stereo encode at 8.7% of a Raspberry Pi 1. Written for DhruvaOS A2DP/HFP.
+
+- **Repository:** [enthusiasticgeek/vani-sbc](https://github.com/enthusiasticgeek/vani-sbc)
+- **Checksum (0.1.0):** `940b9d9f…a5fddc`
+
+```toml
+[deps]
+sbc = { registry = "kosh", version = "^0.1" }
+```
+
+---
+
 ## tensor
 
 **Version:** 0.1.4 &nbsp;|&nbsp; **Deps:** matrix ^0.2 (real registry dependency)
