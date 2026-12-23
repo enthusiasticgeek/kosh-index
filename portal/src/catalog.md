@@ -6,7 +6,7 @@ All packages currently published to the Kosh registry.
 
 ## matrix
 
-**Version:** 0.2.0 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.2.1 &nbsp;|&nbsp; **Deps:** none
 
 Dense linear algebra library for the vāṇī compiler. Matrices are flat
 row-major `Vec<f64>` with explicit dimension arguments (no hidden metadata).
@@ -32,7 +32,7 @@ matrix = { registry = "kosh", version = "^0.2" }
 
 ## calculus
 
-**Version:** 0.3.2 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.3.3 &nbsp;|&nbsp; **Deps:** none
 
 Numerical calculus library for the vāṇī compiler.
 
@@ -64,7 +64,7 @@ calculus = { registry = "kosh", version = "^0.3" }
 
 ## probability
 
-**Version:** 0.4.8 &nbsp;|&nbsp; **Deps:** matrix ^0.1 (real registry dependency)
+**Version:** 0.4.9 &nbsp;|&nbsp; **Deps:** matrix ^0.1 (real registry dependency)
 
 Probability and statistics library for the vāṇī compiler.
 
@@ -94,7 +94,7 @@ probability = { registry = "kosh", version = "^0.4.2" }
 
 ## complex
 
-**Version:** 0.1.2 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.1.3 &nbsp;|&nbsp; **Deps:** none
 
 Complex number library for the vāṇī compiler. `Complex` is a plain
 `{ re: f64, im: f64 }` struct (no heap-owning fields, so it's freely copyable --
@@ -117,7 +117,7 @@ complex = { registry = "kosh", version = "^0.1" }
 
 ## optimize
 
-**Version:** 0.1.7 &nbsp;|&nbsp; **Deps:** matrix ^0.2 (real registry dependency)
+**Version:** 0.1.8 &nbsp;|&nbsp; **Deps:** matrix ^0.2 (real registry dependency)
 
 Numerical optimization library for the vāṇī compiler.
 
@@ -142,7 +142,7 @@ optimize = { registry = "kosh", version = "^0.1" }
 
 ## geometry
 
-**Version:** 0.1.2 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.1.3 &nbsp;|&nbsp; **Deps:** none
 
 Computational and analytic geometry library for the vāṇī compiler.
 `Point2D`/`Point3D`/`Plane` are plain `f64`-field structs (freely copyable,
@@ -169,7 +169,7 @@ geometry = { registry = "kosh", version = "^0.1" }
 
 ## signal
 
-**Version:** 0.1.5 &nbsp;|&nbsp; **Deps:** complex ^0.1 (real registry dependency)
+**Version:** 0.1.6 &nbsp;|&nbsp; **Deps:** complex ^0.1 (real registry dependency)
 
 Digital signal processing library for the vāṇī compiler. Time/sample-domain
 data is `Vec<f64>`; frequency-domain data is `Vec<Complex>` (from `complex`).
@@ -209,7 +209,7 @@ sbc = { registry = "kosh", version = "^0.1" }
 
 ## tensor
 
-**Version:** 0.1.4 &nbsp;|&nbsp; **Deps:** matrix ^0.2 (real registry dependency)
+**Version:** 0.1.5 &nbsp;|&nbsp; **Deps:** matrix ^0.2 (real registry dependency)
 
 N-dimensional array library for the vāṇī compiler. A tensor is a flat
 row-major `Vec<f64>` plus an explicit `Vec<i64>` shape (no hidden metadata) --
@@ -235,7 +235,7 @@ tensor = { registry = "kosh", version = "^0.1" }
 
 ## pde
 
-**Version:** 0.1.5 &nbsp;|&nbsp; **Deps:** matrix ^0.2 (real registry dependency)
+**Version:** 0.1.6 &nbsp;|&nbsp; **Deps:** matrix ^0.2 (real registry dependency)
 
 Finite-difference PDE solver library for the vāṇī compiler. Grids are flat
 row-major `Vec<f64>` (1D: length `n`; 2D: length `nx*ny`, same layout as a
@@ -264,7 +264,7 @@ pde = { registry = "kosh", version = "^0.1" }
 
 ## algebra
 
-**Version:** 0.1.5 &nbsp;|&nbsp; **Deps:** matrix ^0.2, calculus ^0.2 (real registry dependencies)
+**Version:** 0.1.6 &nbsp;|&nbsp; **Deps:** matrix ^0.2, calculus ^0.2 (real registry dependencies)
 
 Polynomial root-finding and nonlinear equation system library for the vāṇī
 compiler. Polynomial coefficients are ascending `Vec<f64>`, matching
@@ -293,7 +293,7 @@ algebra = { registry = "kosh", version = "^0.1" }
 
 ## sparse
 
-**Version:** 0.1.4 &nbsp;|&nbsp; **Deps:** matrix ^0.2 (test/interop only, not used by src/lib.vani itself)
+**Version:** 0.1.5 &nbsp;|&nbsp; **Deps:** matrix ^0.2 (test/interop only, not used by src/lib.vani itself)
 
 Sparse matrix format and operations library for the vāṇī compiler. Two
 struct types: `SparseCOO` (easy to build incrementally) and `SparseCSR`
@@ -320,7 +320,7 @@ sparse = { registry = "kosh", version = "^0.1" }
 
 ## vectorcalc
 
-**Version:** 0.1.4 &nbsp;|&nbsp; **Deps:** calculus ^0.2 (real registry dependency)
+**Version:** 0.1.5 &nbsp;|&nbsp; **Deps:** calculus ^0.2 (real registry dependency)
 
 Vector calculus library for the vāṇī compiler: gradient, divergence, curl,
 Laplacian (2D and 3D, central finite differences), and double/triple/line
@@ -346,7 +346,7 @@ vectorcalc = { registry = "kosh", version = "^0.1" }
 
 ## discrete
 
-**Version:** 0.1.3 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.1.4 &nbsp;|&nbsp; **Deps:** none
 
 Graph algorithms and combinatorics enumeration library for the vāṇī
 compiler. Uses its own flat row-major `Vec<f64>` adjacency-matrix encoding
@@ -374,7 +374,7 @@ discrete = { registry = "kosh", version = "^0.1" }
 
 ## interval
 
-**Version:** 0.1.4 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.1.5 &nbsp;|&nbsp; **Deps:** none
 
 Rigorous interval arithmetic and first-order error propagation for
 the vāṇī compiler. Two distinct techniques share this package: interval
@@ -410,7 +410,7 @@ interval = { registry = "kosh", version = "^0.1" }
 
 ## bignum
 
-**Version:** 0.2.1 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.2.2 &nbsp;|&nbsp; **Deps:** none
 
 Arbitrary-precision integer library for the vāṇī compiler -- numeric
 foundation for the symbolic-math tier (`symbolic`, below). `BigInt` owns a `Vec<i64>`
@@ -446,7 +446,7 @@ bignum = { registry = "kosh", version = "^0.2" }
 
 ## symbolic
 
-**Version:** 0.7.1 &nbsp;|&nbsp; **Deps:** algebra ^0.1 (real registry
+**Version:** 0.7.2 &nbsp;|&nbsp; **Deps:** algebra ^0.1 (real registry
 dependency, equation solving + factorization); calculus ^0.3
 (tests/examples-only cross-check, not a production dependency)
 
@@ -511,7 +511,7 @@ symbolic = { registry = "kosh", version = "^0.7" }
 
 ## ml
 
-**Version:** 0.6.1 &nbsp;|&nbsp; **Deps:** probability ^0.4, optimize ^0.1 (real registry dependencies)
+**Version:** 0.6.2 &nbsp;|&nbsp; **Deps:** probability ^0.4, optimize ^0.1 (real registry dependencies)
 
 Machine learning library for the vāṇī compiler. Staged: classical ML
 first (v0.1.0-v0.2.0), then a full autodiff/neural-net engine on top
@@ -617,7 +617,7 @@ crypto_hash = { registry = "kosh", version = "^0.3" }
 
 ## curve25519
 
-**Version:** 0.2.0 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash)
+**Version:** 0.2.1 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash)
 
 field25519 (GF(2^255-19)), X25519 (RFC 7748), and Ed25519 (RFC 8032, unbounded-length msg via streaming SHA-512), pure vani, hardware-agnostic and heap-free. core.vani variant for consumers with a naming conflict. Extracted from DhruvaOS's Pi 4/5 port so any consumer can share one implementation.
 
@@ -649,7 +649,7 @@ p256 = { registry = "kosh", version = "^0.1" }
 
 ## slhdsa
 
-**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash)
+**Version:** 0.1.1 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash)
 
 SLH-DSA (NIST FIPS 205) signature verification, parameter set SLH-DSA-SHA2-128s, pure mode -- stateless hash-based post-quantum signatures in pure vani, hardware-agnostic, heap-pointer API. Verified against OpenSSL 3.5. Extracted for DhruvaOS's post-quantum kernel-update signatures.
 
@@ -665,7 +665,7 @@ slhdsa = { registry = "kosh", version = "^0.1" }
 
 ## csprng
 
-**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash)
+**Version:** 0.1.1 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash)
 
 A minimal hash-based (SHA-256) cryptographic pseudo-random generator, pure vani, hardware-agnostic and heap-free -- fixed-size array parameters, no allocator, no extern "C" dependency. Reseed-then-generate-then-ratchet construction (Fortuna-style forward secrecy via a fixed-array state, not a NIST SP 800-90A DRBG). Extracted from DhruvaOS's WPA2 4-way-handshake work (SNonce/ANonce generation needs real random bytes; this package supplies the hash-based conditioning logic, deliberately separate from any board-specific hardware entropy source that feeds it).
 
@@ -681,7 +681,7 @@ csprng = { registry = "kosh", version = "^0.1" }
 
 ## pki
 
-**Version:** 0.2.0 &nbsp;|&nbsp; **Deps:** none (vendors curve25519)
+**Version:** 0.2.1 &nbsp;|&nbsp; **Deps:** none (vendors curve25519)
 
 Raw public-key trust (no X.509/CA chain, a compile-time-pinned key never runtime-settable), pure vani, hardware-agnostic and heap-free. data cap raised to 512 bytes (matches curve25519 v0.2.0). Extracted from DhruvaOS's Pi 4/5 port so any consumer can share one implementation.
 
@@ -697,7 +697,7 @@ pki = { registry = "kosh", version = "^0.2" }
 
 ## tls13
 
-**Version:** 0.2.0 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash, curve25519, chacha20_poly1305)
+**Version:** 0.2.1 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash, curve25519, chacha20_poly1305)
 
 TLS 1.3 (TLS_CHACHA20_POLY1305_SHA256, X25519, Ed25519, RFC 7250 raw public keys) handshake + record layer, pure vani, hardware-agnostic and heap-free -- fixed-size array parameters, no allocator, no extern "C" dependency. Extracted from DhruvaOS's Pi 4/5 port so any consumer (Pi 1 included) can share one implementation instead of each board keeping its own copy.
 
@@ -714,7 +714,7 @@ tls13 = { registry = "kosh", version = "^0.2" }
 
 ## ssh
 
-**Version:** 0.2.0 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash, curve25519, chacha20_poly1305)
+**Version:** 0.2.1 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash, curve25519, chacha20_poly1305)
 
 SSH-2.0 transport + userauth + connection protocol (curve25519-sha256 KEX, ssh-ed25519 host key, chacha20-poly1305@openssh.com, publickey auth), pure vani, hardware-agnostic, heap-pointer API. Extracted for DhruvaOS's Pi 1 kernel, verified against a real OpenSSH client.
 
@@ -731,7 +731,7 @@ ssh = { registry = "kosh", version = "^0.2" }
 
 ## netstack
 
-**Version:** 0.7.1 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.8.1 &nbsp;|&nbsp; **Deps:** none
 
 Hardware-agnostic network protocol stack (packet filter, ARP, IPv4, UDP, TCP, DHCP -- growing incrementally), pure vani, heap-free. Every stateful subsystem is a plain value-type struct threaded through pure functions, no persistent extern state inside the package -- each board keeps its own storage and round-trips it through. Extracted from DhruvaOS's Pi 1/Pi 4/5 ports so any consumer, including future non-RPi boards, can share one implementation. v0.6.0: packet filter + ARP + IPv4 (standalone 20-byte header codec) + UDP (streaming checksum, 8-byte header codec) + DHCP (BOOTP header/options build-parse + 4-slot server lease table) + TCP (standalone 20-byte header codec + streaming checksum, reusing UDP's own checksum-update accumulator). Networking-generification effort CLOSED -- connection state machines stay board-specific. v0.6.1: packet filter derives its L4 (TCP/UDP port) offset from the IP header's own IHL nibble instead of assuming a fixed 20-byte IP header -- a real packet carrying IP options would otherwise have its port fields misread (protocol audit, 2026-10-03). v0.7.0: DNS -- a single A-record query/response client (RFC 1035), scoped like u-boot's own bare-metal DNS client (net/dns.c): one QTYPE=A/QCLASS=IN query, no CNAME-chain following, no EDNS0, no TC-bit/retry-over-TCP. A server's answer-section name is never dereferenced even when compressed (a leading 0xc0 byte), since a minimal client only needs the record's type/data.
 
@@ -765,7 +765,7 @@ http = { registry = "kosh", version = "^0.1" }
 
 ## mqtt
 
-**Version:** 0.2.0 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.3.2 &nbsp;|&nbsp; **Deps:** none
 
 Minimal MQTT v3.1.1 build+parse (CONNECT/CONNACK, PUBLISH/SUBSCRIBE/SUBACK at QoS 0/1/2 -- PUBACK for QoS 1, full PUBREC/PUBREL/PUBCOMP handshake for QoS 2 -- PINGREQ/PINGRESP, DISCONNECT; no retained/will messages, no username/password auth), pure vani, hardware-agnostic and heap-free. Operates on a standalone [u8;512] buffer, same bounded-message precedent as DHCP/HTTP. Transport-agnostic -- pairs with an existing TLS 1.3 stack or plain TCP.
 
@@ -781,7 +781,7 @@ mqtt = { registry = "kosh", version = "^0.2" }
 
 ## ieee80211
 
-**Version:** 0.2.0 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.2.1 &nbsp;|&nbsp; **Deps:** none
 
 IEEE 802.11 management-frame build/parse (Probe Request/Response, Open System Authentication, Association Request/Response) and the WPA2-PSK/CCMP RSN Information Element, pure vani, hardware-agnostic and heap-free -- fixed-size array parameters, no allocator, no extern "C" dependency, no RF/USB dependency of any kind. Extracted from DhruvaOS's WPA2 4-way-handshake work: real association with an access point has to complete before EAPOL-Key even starts, a gap the 4-way handshake state machine's own header comment already called out as separately scoped.
 
@@ -798,7 +798,7 @@ ieee80211 = { registry = "kosh", version = "^0.2" }
 
 ## crc
 
-**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.2.0 &nbsp;|&nbsp; **Deps:** none
 
 CRC32 (IEEE 802.3/zlib, reflected, poly 0xEDB88320) for the vāṇी compiler. Pure vani, hardware-agnostic, heap-free. Extracted from Dhruva OS's own from-scratch kernelslot_crc32, byte-for-byte compatible with Python's zlib.crc32 and any standard CRC32 implementation.
 

@@ -59,6 +59,53 @@ Requirements:
 
 ---
 
+### What `vanic publish` does
+
+1. Reads `[package].name` and `version` from `vani.toml`.
+2. Runs the safety gate (`vanic audit-safety src/lib.vani`): every eligible
+   function must carry `#[bounded_stack]` and `#[wcet]`. A missing one is
+   reported with the exact value to add -- add that value, do not derive
+   your own. Run the gate yourself first to see problems before publishing.
+3. Builds a tarball and computes its SHA-256.
+4. Creates a GitHub Release **in this repository** (tag `<name>-v<version>`)
+   and appends one line to `index/<name>.json` (one JSON line per version:
+   `name`, `version`, `cksum`, `deps`, `yanked`). It pushes to this
+   repository's remote directly; a local clone does not see it until you
+   pull.
+
+### After publishing
+
+1. **Pull and verify.** `git pull --ff-only` here, then check that every
+   version you published has its line in `index/<name>.json` and its
+   release (`gh release list -R enthusiasticgeek/kosh-index`). Also check
+   that no earlier line disappeared (`git diff <before> HEAD -- index/` shows
+   only additions). An old `vanic` (before the BUG-197 fix) could drop an
+   entry when the same package was published several times in a row.
+2. **Update the prose by hand.** `vanic publish` does not touch
+   `portal/src/catalog.md` (each package's `**Version:**` line) or
+   `ROADMAP.md` (the package table). Update both to the published versions.
+
+### Publishing several packages
+
+- **Dependencies first.** A package bundles (vendors) its dependencies; publish
+  the leaves first, then the packages that bundle them, after refreshing
+  their `vendor/` copies from the leaves' repos and re-running their tests.
+  Example order (2026-12-23): calculus, matrix, bignum, complex, discrete,
+  geometry -> algebra, interval, optimize, pde, probability, sparse, tensor,
+  signal, vectorcalc, curve25519, slhdsa, csprng -> symbolic, ml, pki, ssh,
+  tls13, ieee80211, netstack, mqtt.
+- **Compare by content, not version.** A vendored copy can carry the right
+  version number and older code (copied mid-release). Compare the files.
+- **After a compiler cost-model change** (vanic charges something it did not
+  before), packages may stop compiling because their declared budgets are
+  now below the true worst case. `vani-compiler/tools/rebaseline_budgets.py
+  <package>` raises them to the checker's estimates and flags any that more
+  than doubled for review; say why in the release commit.
+- **Held packages.** cuda, rocm and tensorrt are deliberately not published
+  until they are verified on real GPU hardware.
+
+---
+
 ## Governance
 
 The authorised publisher list, pending applications, and blacklist all live in
