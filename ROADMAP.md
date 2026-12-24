@@ -51,11 +51,11 @@ including each package's hardware/API-verification caveats).
 | [crypto_hash](https://github.com/enthusiasticgeek/vani-crypto-hash) | 0.3.1 | SHA-256, SHA-512, SHA-1 (FIPS 180-4), one-shot and streaming |
 | [curve25519](https://github.com/enthusiasticgeek/vani-curve25519) | 0.2.1 | GF(2^255-19) field, X25519 (RFC 7748), Ed25519 (RFC 8032) |
 | [p256](https://github.com/enthusiasticgeek/vani-p256) | 0.1.0 | NIST P-256 (secp256r1) ECDH: Montgomery field arithmetic, complete formulas, ladder, peer-point validation |
-| [slhdsa](https://github.com/enthusiasticgeek/vani-slhdsa) | 0.1.1 | SLH-DSA-SHA2-128s (FIPS 205) post-quantum signature verification |
+| [slhdsa](https://github.com/enthusiasticgeek/vani-slhdsa) | 0.1.2 | SLH-DSA-SHA2-128s (FIPS 205) post-quantum signature verification |
 | [csprng](https://github.com/enthusiasticgeek/vani-csprng) | 0.1.1 | Hash-based (SHA-256) CSPRNG: reseed, generate, ratchet |
 | [pki](https://github.com/enthusiasticgeek/vani-pki) | 0.2.1 | Raw public-key trust (compile-time-pinned key, no X.509/CA chain) |
-| [tls13](https://github.com/enthusiasticgeek/vani-tls13) | 0.2.1 | TLS 1.3 handshake + record layer (CHACHA20_POLY1305_SHA256, X25519, Ed25519, RFC 7250 raw public keys) |
-| [ssh](https://github.com/enthusiasticgeek/vani-ssh) | 0.2.1 | SSH-2.0 transport + userauth + connection (curve25519-sha256, ssh-ed25519, chacha20-poly1305@openssh.com), verified against OpenSSH |
+| [tls13](https://github.com/enthusiasticgeek/vani-tls13) | 0.2.2 | TLS 1.3 handshake + record layer (CHACHA20_POLY1305_SHA256, X25519, Ed25519, RFC 7250 raw public keys) |
+| [ssh](https://github.com/enthusiasticgeek/vani-ssh) | 0.2.2 | SSH-2.0 transport + userauth + connection (curve25519-sha256, ssh-ed25519, chacha20-poly1305@openssh.com), verified against OpenSSH |
 | [netstack](https://github.com/enthusiasticgeek/vani-netstack) | 0.8.1 | Hardware-agnostic network stack: packet filter, ARP, IPv4, UDP, TCP, DHCP, DNS |
 | [http](https://github.com/enthusiasticgeek/vani-http) | 0.1.0 | Minimal HTTP/1.1 request/response build + parse (Content-Length framing, no chunked) |
 | [mqtt](https://github.com/enthusiasticgeek/vani-mqtt) | 0.3.2 | Minimal MQTT v3.1.1 build + parse, QoS 0/1/2 |

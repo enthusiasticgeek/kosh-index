@@ -649,7 +649,7 @@ p256 = { registry = "kosh", version = "^0.1" }
 
 ## slhdsa
 
-**Version:** 0.1.1 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash)
+**Version:** 0.1.2 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash)
 
 SLH-DSA (NIST FIPS 205) signature verification, parameter set SLH-DSA-SHA2-128s, pure mode -- stateless hash-based post-quantum signatures in pure vani, hardware-agnostic, heap-pointer API. Verified against OpenSSL 3.5. Extracted for DhruvaOS's post-quantum kernel-update signatures.
 
@@ -697,7 +697,7 @@ pki = { registry = "kosh", version = "^0.2" }
 
 ## tls13
 
-**Version:** 0.2.1 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash, curve25519, chacha20_poly1305)
+**Version:** 0.2.2 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash, curve25519, chacha20_poly1305)
 
 TLS 1.3 (TLS_CHACHA20_POLY1305_SHA256, X25519, Ed25519, RFC 7250 raw public keys) handshake + record layer, pure vani, hardware-agnostic and heap-free -- fixed-size array parameters, no allocator, no extern "C" dependency. Extracted from DhruvaOS's Pi 4/5 port so any consumer (Pi 1 included) can share one implementation instead of each board keeping its own copy.
 
@@ -714,7 +714,7 @@ tls13 = { registry = "kosh", version = "^0.2" }
 
 ## ssh
 
-**Version:** 0.2.1 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash, curve25519, chacha20_poly1305)
+**Version:** 0.2.2 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash, curve25519, chacha20_poly1305)
 
 SSH-2.0 transport + userauth + connection protocol (curve25519-sha256 KEX, ssh-ed25519 host key, chacha20-poly1305@openssh.com, publickey auth), pure vani, hardware-agnostic, heap-pointer API. Extracted for DhruvaOS's Pi 1 kernel, verified against a real OpenSSH client.
 
