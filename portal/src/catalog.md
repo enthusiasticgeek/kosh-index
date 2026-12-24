@@ -796,6 +796,22 @@ ieee80211 = { registry = "kosh", version = "^0.2" }
 
 ---
 
+## json
+
+**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none
+
+Bounded, heap-free JSON (RFC 8259) pull parser and writer, plus NDJSON line framing. Strict validation (numbers, escapes, UTF-8 per RFC 3629, I-JSON surrogate pairs), no recursion (explicit depth stack, depth <= 64), every call WCET- and stack-bounded. Works on caller buffers through the byte-accessor contract (`buf_read_byte`/`buf_write_byte`, 40 cycles / 64 bytes declared). Differential-tested against Python's json (12,000 documents, 0 disagreements).
+
+- **Repository:** [enthusiasticgeek/vani-json](https://github.com/enthusiasticgeek/vani-json)
+- **Checksum (0.1.0):** `1e13e8c3…2eaa9daf`
+
+```toml
+[deps]
+json = { registry = "kosh", version = "^0.1" }
+```
+
+---
+
 ## crc
 
 **Version:** 0.2.0 &nbsp;|&nbsp; **Deps:** none
