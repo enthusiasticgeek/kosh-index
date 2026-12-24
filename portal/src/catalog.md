@@ -765,12 +765,12 @@ http = { registry = "kosh", version = "^0.1" }
 
 ## mqtt
 
-**Version:** 0.3.2 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.4.0 &nbsp;|&nbsp; **Deps:** none
 
 Minimal MQTT v3.1.1 build+parse (CONNECT/CONNACK, PUBLISH/SUBSCRIBE/SUBACK at QoS 0/1/2 -- PUBACK for QoS 1, full PUBREC/PUBREL/PUBCOMP handshake for QoS 2 -- PINGREQ/PINGRESP, DISCONNECT; no retained/will messages, no username/password auth), pure vani, hardware-agnostic and heap-free. Operates on a standalone [u8;512] buffer, same bounded-message precedent as DHCP/HTTP. Transport-agnostic -- pairs with an existing TLS 1.3 stack or plain TCP.
 
 - **Repository:** [enthusiasticgeek/vani-mqtt](https://github.com/enthusiasticgeek/vani-mqtt)
-- **Checksum (0.2.0):** `df8aa4a9…97ffa9`
+- **Checksum (0.4.0):** `3110b84f…64ae7b99`
 
 ```toml
 [deps]

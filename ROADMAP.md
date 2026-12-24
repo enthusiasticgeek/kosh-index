@@ -58,7 +58,7 @@ including each package's hardware/API-verification caveats).
 | [ssh](https://github.com/enthusiasticgeek/vani-ssh) | 0.2.2 | SSH-2.0 transport + userauth + connection (curve25519-sha256, ssh-ed25519, chacha20-poly1305@openssh.com), verified against OpenSSH |
 | [netstack](https://github.com/enthusiasticgeek/vani-netstack) | 0.8.1 | Hardware-agnostic network stack: packet filter, ARP, IPv4, UDP, TCP, DHCP, DNS |
 | [http](https://github.com/enthusiasticgeek/vani-http) | 0.1.0 | Minimal HTTP/1.1 request/response build + parse (Content-Length framing, no chunked) |
-| [mqtt](https://github.com/enthusiasticgeek/vani-mqtt) | 0.3.2 | Minimal MQTT v3.1.1 build + parse, QoS 0/1/2 |
+| [mqtt](https://github.com/enthusiasticgeek/vani-mqtt) | 0.4.0 | Minimal MQTT v3.1.1 build + parse, QoS 0/1/2; CONNECT with will + credentials |
 | [json](https://github.com/enthusiasticgeek/vani-json) | 0.1.1 | Bounded, heap-free JSON (RFC 8259) pull parser + writer, NDJSON; strict, no recursion, WCET-bounded |
 | [ieee80211](https://github.com/enthusiasticgeek/vani-ieee80211) | 0.2.1 | IEEE 802.11 management-frame build/parse (probe, auth, association) and the WPA2-PSK/CCMP RSN IE |
 | [crc](https://github.com/enthusiasticgeek/vani-crc) | 0.2.0 | CRC32 (IEEE 802.3/zlib, reflected) |
