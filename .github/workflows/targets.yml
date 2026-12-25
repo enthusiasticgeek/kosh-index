@@ -1,0 +1,59 @@
+# Build and run every published package's tests on x86_64, aarch64,
+# riscv64 and armhf (the last three under qemu-user), from the published
+# release tarballs, with vanic built from vani-compiler main. See
+# tools/targets_check.sh. Report: the run's summary page.
+name: targets
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"   # weekly, Monday 06:17 UTC
+  push:
+    branches: [main]
+    paths: ["index/**", "tools/targets_check.sh", ".github/workflows/targets.yml"]
+
+jobs:
+  targets:
+    name: ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [x86_64, aarch64, riscv64, armhf]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install LLVM, z3, cross toolchain + qemu
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -q -y llvm clang z3
+          case "${{ matrix.target }}" in
+            aarch64) X="gcc-aarch64-linux-gnu libc6-dev-arm64-cross" ;;
+            riscv64) X="gcc-riscv64-linux-gnu libc6-dev-riscv64-cross" ;;
+            armhf)   X="gcc-arm-linux-gnueabihf libc6-dev-armhf-cross" ;;
+            *)       X="" ;;
+          esac
+          if [ -n "$X" ]; then
+            if apt-cache policy qemu-user-static | grep -q 'Candidate: [0-9]'; then Q=qemu-user-static; else Q=qemu-user; fi
+            sudo apt-get install -q -y $X $Q
+          fi
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Build vanic (vani-compiler main)
+        run: |
+          git clone --depth 1 https://github.com/enthusiasticgeek/vani-compiler "$RUNNER_TEMP/vani-compiler"
+          cargo build --release --manifest-path "$RUNNER_TEMP/vani-compiler/Cargo.toml"
+          echo "VANIC=$RUNNER_TEMP/vani-compiler/target/release/vanic" >> "$GITHUB_ENV"
+
+      - name: Run package tests on ${{ matrix.target }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: tools/targets_check.sh "$VANIC" ${{ matrix.target }}
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: targets-report-${{ matrix.target }}
+          path: targets_report.md

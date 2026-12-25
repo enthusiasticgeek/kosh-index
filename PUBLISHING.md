@@ -49,6 +49,7 @@ typically takes a few days. You will be notified via the GitHub issue when:
 Once approved, from your package's root directory:
 
 ```
+vanic publish --dry-run     # every gate, nothing uploaded; prints the release notes
 vanic publish
 ```
 
@@ -56,6 +57,8 @@ Requirements:
 - `vani.toml` must have `[package].version = "X.Y.Z"`.
 - Your `vani.toml` or package must include a license declaration.
 - The `gh` CLI must be installed and authenticated.
+- Test programs in `test/` or `tests/` (a `.vani` file with `fn main`) that
+  pass on both backends.
 
 ---
 
@@ -65,13 +68,31 @@ Requirements:
 2. Runs the safety gate (`vanic audit-safety src/lib.vani`): every eligible
    function must carry `#[bounded_stack]` and `#[wcet]`. A missing one is
    reported with the exact value to add -- add that value, do not derive
-   your own. Run the gate yourself first to see problems before publishing.
-3. Builds a tarball and computes its SHA-256.
-4. Creates a GitHub Release **in this repository** (tag `<name>-v<version>`)
-   and appends one line to `index/<name>.json` (one JSON line per version:
-   `name`, `version`, `cksum`, `deps`, `yanked`). It pushes to this
-   repository's remote directly; a local clone does not see it until you
-   pull.
+   your own. Run `vanic publish --dry-run` first to see problems.
+3. Runs the test gate (since 2026-12-25): every test program is run with
+   `vanic run`, on the LLVM and the C backend, and must pass. If the tests
+   cannot run where you publish (they need a GPU, an SDK, a board), pass
+   `--skip-tests "<reason>"`; the reason is recorded in the release notes.
+4. Builds a tarball (source only: `vani.toml`, `.vani` files, `vendor/`) and
+   computes its SHA-256. No compiled binaries are published: consumers build
+   from source, which is what lets the checker, the whole-program `noalias`
+   analysis and the stack/WCET budgets cover the package's code.
+5. Creates a GitHub Release **in this repository** (tag `<name>-v<version>`)
+   whose notes carry a **Tested** section (vanic version, host, audit result,
+   each test x backend), and appends one line to `index/<name>.json` (one
+   JSON line per version: `name`, `version`, `cksum`, `deps`, `yanked`). It
+   pushes to this repository's remote directly; a local clone does not see it
+   until you pull.
+
+### Cross-target check
+
+The `targets` workflow (`.github/workflows/targets.yml`, weekly and on every
+index change) downloads every package's latest published tarball and runs its
+tests on x86_64 (both backends) and, through qemu-user, on aarch64, riscv64
+and armhf. The run's summary page has the package x target table. Run it
+locally with `tools/targets_check.sh <vanic> [targets...]`; a target whose
+cross linker, libc or qemu is missing shows as `no-tools`. GPU packages
+(cuda, rocm, tensorrt) are skipped: they need validation on real accelerators.
 
 ### After publishing
 
@@ -101,8 +122,9 @@ Requirements:
   now below the true worst case. `vani-compiler/tools/rebaseline_budgets.py
   <package>` raises them to the checker's estimates and flags any that more
   than doubled for review; say why in the release commit.
-- **Held packages.** cuda, rocm and tensorrt are deliberately not published
-  until they are verified on real GPU hardware.
+- **GPU packages.** cuda, rocm and tensorrt were published on 2026-12-25 at
+  the owner's request; they still need validation on real accelerators
+  (their READMEs say so). Publish them with `--skip-tests "<reason>"`.
 
 ---
 
