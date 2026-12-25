@@ -20,8 +20,8 @@ see "Symbolic tier — complete" and "ML tier — complete" below. The
 hardware-acceleration tier (scoped 2026-08-17) is now also fully
 IMPLEMENTED as of 2026-08-20 -- `vani-cuda`, `vani-rocm`, `vani-tensorrt`
 all exist as real, pushed repos with type-checked, codegen-verified
-bindings -- but **none of the three are published to the Kosh registry
-yet**, held back deliberately pending real-hardware testing (see
+bindings, and all three are **published to the Kosh registry (0.1.0,
+2026-12-25)**, still not tested on real GPU hardware (see
 "Hardware-acceleration tier" below for the full status,
 including each package's hardware/API-verification caveats).
 
@@ -62,6 +62,9 @@ including each package's hardware/API-verification caveats).
 | [json](https://github.com/enthusiasticgeek/vani-json) | 0.1.1 | Bounded, heap-free JSON (RFC 8259) pull parser + writer, NDJSON; strict, no recursion, WCET-bounded |
 | [blake2s](https://github.com/enthusiasticgeek/vani-blake2s) | 0.1.0 | BLAKE2s (RFC 7693), keyed, HMAC-BLAKE2s, WireGuard KDF; slices, bounded |
 | [cbor](https://github.com/enthusiasticgeek/vani-cbor) | 0.1.0 | Deterministic CBOR (RFC 8949) writer + bounded pull parser; strict, no recursion |
+| [cuda](https://github.com/enthusiasticgeek/vani-cuda) | 0.1.0 | CUDA Runtime API bindings (FFI); not yet tested on real GPU hardware |
+| [rocm](https://github.com/enthusiasticgeek/vani-rocm) | 0.1.0 | HIP/ROCm Runtime API bindings (FFI); not yet tested on real GPU hardware |
+| [tensorrt](https://github.com/enthusiasticgeek/vani-tensorrt) | 0.1.0 | TensorRT inference bindings (C++ shim); not yet tested on real GPU hardware |
 | [ieee80211](https://github.com/enthusiasticgeek/vani-ieee80211) | 0.2.1 | IEEE 802.11 management-frame build/parse (probe, auth, association) and the WPA2-PSK/CCMP RSN IE |
 | [crc](https://github.com/enthusiasticgeek/vani-crc) | 0.2.0 | CRC32 (IEEE 802.3/zlib, reflected) |
 | [galois](https://github.com/enthusiasticgeek/vani-galois) | 0.1.0 | Generic GF(2^m) arithmetic (caller-supplied degree and polynomial) + binary BCH encoder/decoder |
@@ -404,15 +407,15 @@ is that answer.
 
 **Status as of 2026-08-20**: all three repos below exist, are pushed,
 and their `.vani` bindings type-check cleanly with codegen confirmed to
-reference every shim symbol by the exact correct name. **None are
-published to the Kosh registry (`vanic publish`) yet** -- held back
-deliberately pending real-hardware testing, not because anything failed:
+reference every shim symbol by the exact correct name. **All three were
+published to the Kosh registry on 2026-12-25** at the owner's request,
+still marked as not yet tested on real GPU hardware:
 
 | Repo | Repo status | Registry status |
 |---|---|---|
-| [`vani-cuda`](https://github.com/enthusiasticgeek/vani-cuda) | ✅ v0.1.0 implemented, pushed, tutorial site live | ⬜ not published |
-| [`vani-rocm`](https://github.com/enthusiasticgeek/vani-rocm) | ✅ v0.1.0 implemented, pushed, tutorial site live | ⬜ not published |
-| [`vani-tensorrt`](https://github.com/enthusiasticgeek/vani-tensorrt) | ✅ v0.1.0 implemented, pushed, tutorial site live | ⬜ not published |
+| [`vani-cuda`](https://github.com/enthusiasticgeek/vani-cuda) | ✅ v0.1.0 implemented, pushed, tutorial site live | ✅ published 0.1.0 (2026-12-25), not yet tested on real GPU hardware |
+| [`vani-rocm`](https://github.com/enthusiasticgeek/vani-rocm) | ✅ v0.1.0 implemented, pushed, tutorial site live | ✅ published 0.1.0 (2026-12-25), not yet tested on real GPU hardware |
+| [`vani-tensorrt`](https://github.com/enthusiasticgeek/vani-tensorrt) | ✅ v0.1.0 implemented, pushed, tutorial site live | ✅ published 0.1.0 (2026-12-25), not yet tested on real GPU hardware |
 
 All three target **2026-era SDKs and GPU generations exclusively, by
 explicit design direction -- no backward compatibility with older

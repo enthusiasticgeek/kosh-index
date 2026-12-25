@@ -908,13 +908,68 @@ rpi-mmio = { registry = "kosh", version = "^0.1" }
 
 ---
 
+## cuda
+
+**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none
+
+Host-side CUDA Runtime API bindings via `extern "C"` FFI: device memory (classic and stream-ordered async allocators), host/device copies including typed f32 helpers, kernel launch, streams and events. Targets 2026-era CUDA Toolkits and NVIDIA GPUs only.
+
+**Not yet tested on real GPU hardware**: the bindings type-check and codegen references every shim symbol by its exact name, but no run on a real GPU has been done. Requires the vendor SDK and the package's C/C++ shim at link time (see its README).
+
+- **Repository:** [enthusiasticgeek/vani-cuda](https://github.com/enthusiasticgeek/vani-cuda)
+- **Checksum (0.1.0):** `2abc73bb…88f5fd82`
+
+```toml
+[deps]
+cuda = { registry = "kosh", version = "^0.1" }
+```
+
+---
+
+## rocm
+
+**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none
+
+Host-side HIP Runtime API bindings for AMD GPUs via `extern "C"` FFI, mirroring vani-cuda (device memory incl. async allocator, copies, kernel launch, streams, events). Targets 2026-era ROCm only.
+
+**Not yet tested on real GPU hardware**: the bindings type-check and codegen references every shim symbol by its exact name, but no run on a real GPU has been done. Requires the vendor SDK and the package's C/C++ shim at link time (see its README).
+
+- **Repository:** [enthusiasticgeek/vani-rocm](https://github.com/enthusiasticgeek/vani-rocm)
+- **Checksum (0.1.0):** `5a3b5293…fe5b1dd1`
+
+```toml
+[deps]
+rocm = { registry = "kosh", version = "^0.1" }
+```
+
+---
+
+## tensorrt
+
+**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none
+
+Host-side TensorRT inference bindings via a C++ shim: load a pre-built engine, inspect input/output tensors by name, run inference. Engine building (and DLA selection) is out of scope. Targets 2026-era TensorRT only.
+
+**Not yet tested on real GPU hardware**: the bindings type-check and codegen references every shim symbol by its exact name, but no run on a real GPU has been done. Requires the vendor SDK and the package's C/C++ shim at link time (see its README).
+
+- **Repository:** [enthusiasticgeek/vani-tensorrt](https://github.com/enthusiasticgeek/vani-tensorrt)
+- **Checksum (0.1.0):** `76b95ff8…f3bba6b8`
+
+```toml
+[deps]
+tensorrt = { registry = "kosh", version = "^0.1" }
+```
+
+---
+
 ## hello-kosh
 
-**Version:** 0.2.0 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.2.1 &nbsp;|&nbsp; **Deps:** none
 
 Minimal example package. Use this as a starting point when creating a new
 kosh package or when testing your local `vanic publish` setup.
 
+- **Checksum (0.2.1):** `fd8e9da7…c4d20c90` (0.2.0 no longer compiled: `str` return type)
 - **Checksum (0.2.0):** `73aa4fa6…38ac9`
 - **Checksum (0.1.0):** `1719dcb1…3222b`
 
