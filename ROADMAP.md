@@ -397,7 +397,7 @@ the symbolic tier -- this is a scoping breakdown, not a start signal.
 
 ---
 
-## Hardware-acceleration tier — IMPLEMENTED 2026-08-20, unpublished
+## Hardware-acceleration tier — IMPLEMENTED 2026-08-20, published 2026-12-25
 
 A fourth tier, orthogonal to numeric/symbolic/ML above: GPU-accelerated
 math via `extern "C"` FFI bindings to vendor SDKs (CUDA, ROCm, TensorRT),
@@ -560,7 +560,7 @@ repos too.
 8. ~~**vani-discrete**~~ ✅ shipped 2026-07-20 (G1-G7), ~~**vani-calculus v0.3.0**~~ ✅ shipped 2026-07-20 (N1-N2), and ~~**vani-interval**~~ ✅ shipped 2026-07-21 (N3) -- itemized follow-up gaps under the "mostly done" rows, each requested separately after step 7. Every itemized gap in this document is now shipped.
 9. ~~Symbolic tier~~ ✅ CLOSED 2026-08-16. ~~**vani-bignum**~~ ✅ shipped 2026-07-24 -- the exact-arithmetic foundation. **vani-symbolic** phased breakdown (v0.1.0 construction/print/eval → v0.2.0 simplification → v0.3.0 differentiation → v0.5.0 equation solving → v0.4.0 integration → v0.6.0+ polynomial factorization, folding in what would've been vani-polyalgebra) scoped 2026-07-24, all six phases shipped and published (as package versions 0.1.0-0.3.0, 0.5.0, 0.6.0, 0.7.0 -- package version numbers diverge from phase numbers because v0.5.0 published before v0.4.0), see [above](#vani-symbolic-scoping-breakdown-added-2026-07-24).
 10. ~~ML tier~~ ✅ CLOSED 2026-08-16, independent of the symbolic tier (depended only on the numeric tier, which was done). **vani-ml** phased breakdown (v0.1.0 classical ML → v0.2.0 data utilities → v0.3.0 autodiff core → v0.4.0 layers/activations/losses → v0.5.0 optimizers → v0.6.0+ training-loop utilities/stretch) scoped 2026-07-25, all phases shipped and published, see [above](#ml-tier-complete-scoped-2026-07-25-shipped-2026-08-16). Both the symbolic and ML tiers are now closed; every planned repo in this document has shipped.
-11. **Hardware-acceleration tier -- IMPLEMENTED 2026-08-20, published 2026-12-25.** Independent of every prior tier (no dependency on numeric/symbolic/ML). **vani-cuda** → **vani-rocm** → **vani-tensorrt** (DLA folds in as a config path), all three now real, pushed repos -- see [above](#hardware-acceleration-tier--implemented-2026-08-20-unpublished). The real, material caveat this tier carried before starting held throughout: no GPU exists in this environment to validate on, so "implemented" here means "compiles and links," not "confirmed correct on hardware" -- they were published to the Kosh registry on 2026-12-25 at the owner's request, and are marked there as not yet tested on real GPU hardware.
+11. **Hardware-acceleration tier -- IMPLEMENTED 2026-08-20, published 2026-12-25.** Independent of every prior tier (no dependency on numeric/symbolic/ML). **vani-cuda** → **vani-rocm** → **vani-tensorrt** (DLA folds in as a config path), all three now real, pushed repos -- see [above](#hardware-acceleration-tier--implemented-2026-08-20-published-2026-12-25). The real, material caveat this tier carried before starting held throughout: no GPU exists in this environment to validate on, so "implemented" here means "compiles and links," not "confirmed correct on hardware" -- they were published to the Kosh registry on 2026-12-25 at the owner's request, and are marked there as not yet tested on real GPU hardware.
 
 ---
 
