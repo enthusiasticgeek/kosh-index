@@ -812,6 +812,38 @@ json = { registry = "kosh", version = "^0.1" }
 
 ---
 
+## blake2s
+
+**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none
+
+BLAKE2s (RFC 7693) on slices: init/update/final streaming and one-shot, keyed mode, HMAC-BLAKE2s, and the WireGuard key derivation (`wg_kdf`, 1-3 outputs). Heap-free, every function stack- and WCET-bounded. Verified against the RFC 7693 self-test, the official keyed KAT, and Python's hashlib/hmac (including WireGuard chaining key and KDF outputs) on both backends.
+
+- **Repository:** [enthusiasticgeek/vani-blake2s](https://github.com/enthusiasticgeek/vani-blake2s)
+- **Checksum (0.1.0):** `27d908d6…ae42510c`
+
+```toml
+[deps]
+blake2s = { registry = "kosh", version = "^0.1" }
+```
+
+---
+
+## cbor
+
+**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none
+
+Deterministic CBOR (RFC 8949) writer (shortest heads, shortest float encoding) and a bounded pull parser with skip, depth <= 16, strict UTF-8 and well-formedness rejection (11 error codes). Heap-free, no recursion, every function stack- and WCET-bounded. Passes the RFC 8949 Appendix A vectors byte for byte, 44 round trips and 33 malformed-input cases on both backends.
+
+- **Repository:** [enthusiasticgeek/vani-cbor](https://github.com/enthusiasticgeek/vani-cbor)
+- **Checksum (0.1.0):** `8ce01167…e8e53e1a`
+
+```toml
+[deps]
+cbor = { registry = "kosh", version = "^0.1" }
+```
+
+---
+
 ## crc
 
 **Version:** 0.2.0 &nbsp;|&nbsp; **Deps:** none
