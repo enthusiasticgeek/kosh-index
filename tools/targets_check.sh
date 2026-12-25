@@ -72,13 +72,19 @@ for n in $(printf '%s\n' "${!VER[@]}" | sort); do
     if ! have_tools "$t"; then row="$row no-tools |"; continue; fi
     ok=1
     for tf in $tests; do
+      log="$WORK/log-$n-$t-$(basename "$tf" .vani).txt"
       if [ "$t" = x86_64 ]; then
-        (cd "$d" && timeout 900 "$VANIC" run "$tf" >/dev/null 2>&1 && timeout 900 "$VANIC" run "$tf" --backend=c >/dev/null 2>&1) || { ok=0; echo "FAIL $n $t $tf" >&2; }
+        (cd "$d" && timeout 900 "$VANIC" run "$tf" >"$log" 2>&1 && timeout 900 "$VANIC" run "$tf" --backend=c >>"$log" 2>&1) || ok=0
       else
         bin="$WORK/bin-$n-$t-$(basename "$tf" .vani)"
-        (cd "$d" && CROSS_CC=${GCC[$t]} timeout 900 "$VANIC" build "$tf" --target="${TRIPLE[$t]}" -o "$bin" >/dev/null 2>&1) \
-          && timeout 900 "$(qemu_bin "${QEMU[$t]}")" -L "${SYSROOT[$t]}" "$bin" >/dev/null 2>&1 \
-          || { ok=0; echo "FAIL $n $t $tf" >&2; }
+        if (cd "$d" && CROSS_CC=${GCC[$t]} timeout 900 "$VANIC" build "$tf" --target="${TRIPLE[$t]}" -o "$bin" >"$log" 2>&1); then
+          timeout 900 "$(qemu_bin "${QEMU[$t]}")" -L "${SYSROOT[$t]}" "$bin" >>"$log" 2>&1 || { ok=0; echo "(run failed, rc=$?)" >>"$log"; }
+        else
+          ok=0; echo "(build failed)" >>"$log"
+        fi
+      fi
+      if [ $ok = 0 ] && [ ! -e "$log.reported" ]; then
+        echo "FAIL $n $t $tf:" >&2; grep -v '^ \|help:' "$log" | tail -6 | sed 's/^/    /' >&2; touch "$log.reported"
       fi
     done
     if [ $ok = 1 ]; then row="$row pass |"; else row="$row **FAIL** |"; FAIL=1; fi
