@@ -830,16 +830,48 @@ blake2s = { registry = "kosh", version = "^0.1" }
 
 ## cbor
 
-**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.2.0 &nbsp;|&nbsp; **Deps:** none
 
-Deterministic CBOR (RFC 8949) writer (shortest heads, shortest float encoding) and a bounded pull parser with skip, depth <= 16, strict UTF-8 and well-formedness rejection (11 error codes). Heap-free, no recursion, every function stack- and WCET-bounded. Passes the RFC 8949 Appendix A vectors byte for byte, 44 round trips and 33 malformed-input cases on both backends.
+Deterministic CBOR (RFC 8949) writer (shortest heads, shortest float encoding) and a bounded pull parser with skip, depth <= 16, strict UTF-8 and well-formedness rejection (11 error codes). 0.2.0 adds an opt-in lenient parse mode (`cbor_set_lenient`: map keys in any order, wider heads; still no indefinite lengths or adjacent duplicate keys) for signed formats whose producers do not sort keys, and `cbor_tok_head` (where a token's encoding starts). Heap-free, no recursion, every function stack- and WCET-bounded. Passes the RFC 8949 Appendix A vectors byte for byte, 44 round trips, 33 malformed-input cases and 12 lenient-mode cases on both backends.
 
 - **Repository:** [enthusiasticgeek/vani-cbor](https://github.com/enthusiasticgeek/vani-cbor)
-- **Checksum (0.1.0):** `8ce01167…e8e53e1a`
+- **Checksum (0.2.0):** `b96fb01a…a3f1ebba`
 
 ```toml
 [deps]
-cbor = { registry = "kosh", version = "^0.1" }
+cbor = { registry = "kosh", version = "^0.2" }
+```
+
+---
+
+## cose
+
+**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** cbor (bundled)
+
+COSE_Sign1 (RFC 9052): parse a signed message (tagged or untagged, attached or detached payload; alg, kid, content type; `crit` and duplicate labels refused), build its Sig_structure, encode messages. The signature primitive stays with the caller (Ed25519, P-256, a secure element). Heap-free, slices, every function stack- and WCET-bounded. Tested against messages made by pycose (EdDSA attached and detached, ES256 with external AAD and unsorted labels), with the expected Sig_structures confirmed by verifying the signatures, and 14 malformed messages.
+
+- **Repository:** [enthusiasticgeek/vani-cose](https://github.com/enthusiasticgeek/vani-cose)
+- **Checksum (0.1.0):** `4105c5b4…2b9e4a74`
+
+```toml
+[deps]
+cose = { registry = "kosh", version = "^0.1" }
+```
+
+---
+
+## suit
+
+**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** cbor (bundled)
+
+SUIT firmware-update envelope parser (draft-ietf-suit-manifest-38, the CBOR serialization of RFC 9124): authentication wrapper, manifest, common, command sequences. Gives the digested manifest bytes, the COSE block and its detached payload, the sequence number, image digest / size / URI and vendor / class ids; no crypto inside. One component; unsupported features (severed members, try-each, copy, swap, several components) are refused, never skipped. Tested against the signed examples of the draft's Appendix B (checked independently: SHA-256 and the ES256 signature), 18 mutated envelopes refused and 3 accepted.
+
+- **Repository:** [enthusiasticgeek/vani-suit](https://github.com/enthusiasticgeek/vani-suit)
+- **Checksum (0.1.0):** `0a8aaf4a…f65435b8`
+
+```toml
+[deps]
+suit = { registry = "kosh", version = "^0.1" }
 ```
 
 ---

@@ -61,7 +61,9 @@ including each package's hardware/API-verification caveats).
 | [mqtt](https://github.com/enthusiasticgeek/vani-mqtt) | 0.4.0 | Minimal MQTT v3.1.1 build + parse, QoS 0/1/2; CONNECT with will + credentials |
 | [json](https://github.com/enthusiasticgeek/vani-json) | 0.1.1 | Bounded, heap-free JSON (RFC 8259) pull parser + writer, NDJSON; strict, no recursion, WCET-bounded |
 | [blake2s](https://github.com/enthusiasticgeek/vani-blake2s) | 0.1.0 | BLAKE2s (RFC 7693), keyed, HMAC-BLAKE2s, WireGuard KDF; slices, bounded |
-| [cbor](https://github.com/enthusiasticgeek/vani-cbor) | 0.1.0 | Deterministic CBOR (RFC 8949) writer + bounded pull parser; strict, no recursion |
+| [cbor](https://github.com/enthusiasticgeek/vani-cbor) | 0.2.0 | Deterministic CBOR (RFC 8949) writer + bounded pull parser; strict (or opt-in lenient), no recursion |
+| [cose](https://github.com/enthusiasticgeek/vani-cose) | 0.1.0 | COSE_Sign1 (RFC 9052) parse, Sig_structure, encode; signature primitive left to the caller |
+| [suit](https://github.com/enthusiasticgeek/vani-suit) | 0.1.0 | SUIT firmware-update envelope parser (draft-ietf-suit-manifest-38); refuses what it does not model |
 | [cuda](https://github.com/enthusiasticgeek/vani-cuda) | 0.1.1 | CUDA Runtime API bindings (FFI); not yet tested on real GPU hardware |
 | [rocm](https://github.com/enthusiasticgeek/vani-rocm) | 0.1.1 | HIP/ROCm Runtime API bindings (FFI); not yet tested on real GPU hardware |
 | [tensorrt](https://github.com/enthusiasticgeek/vani-tensorrt) | 0.1.1 | TensorRT inference bindings (C++ shim); not yet tested on real GPU hardware |
