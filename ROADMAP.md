@@ -62,9 +62,9 @@ including each package's hardware/API-verification caveats).
 | [json](https://github.com/enthusiasticgeek/vani-json) | 0.1.1 | Bounded, heap-free JSON (RFC 8259) pull parser + writer, NDJSON; strict, no recursion, WCET-bounded |
 | [blake2s](https://github.com/enthusiasticgeek/vani-blake2s) | 0.1.0 | BLAKE2s (RFC 7693), keyed, HMAC-BLAKE2s, WireGuard KDF; slices, bounded |
 | [cbor](https://github.com/enthusiasticgeek/vani-cbor) | 0.1.0 | Deterministic CBOR (RFC 8949) writer + bounded pull parser; strict, no recursion |
-| [cuda](https://github.com/enthusiasticgeek/vani-cuda) | 0.1.0 | CUDA Runtime API bindings (FFI); not yet tested on real GPU hardware |
-| [rocm](https://github.com/enthusiasticgeek/vani-rocm) | 0.1.0 | HIP/ROCm Runtime API bindings (FFI); not yet tested on real GPU hardware |
-| [tensorrt](https://github.com/enthusiasticgeek/vani-tensorrt) | 0.1.0 | TensorRT inference bindings (C++ shim); not yet tested on real GPU hardware |
+| [cuda](https://github.com/enthusiasticgeek/vani-cuda) | 0.1.1 | CUDA Runtime API bindings (FFI); not yet tested on real GPU hardware |
+| [rocm](https://github.com/enthusiasticgeek/vani-rocm) | 0.1.1 | HIP/ROCm Runtime API bindings (FFI); not yet tested on real GPU hardware |
+| [tensorrt](https://github.com/enthusiasticgeek/vani-tensorrt) | 0.1.1 | TensorRT inference bindings (C++ shim); not yet tested on real GPU hardware |
 | [ieee80211](https://github.com/enthusiasticgeek/vani-ieee80211) | 0.2.1 | IEEE 802.11 management-frame build/parse (probe, auth, association) and the WPA2-PSK/CCMP RSN IE |
 | [crc](https://github.com/enthusiasticgeek/vani-crc) | 0.2.0 | CRC32 (IEEE 802.3/zlib, reflected) |
 | [galois](https://github.com/enthusiasticgeek/vani-galois) | 0.1.0 | Generic GF(2^m) arithmetic (caller-supplied degree and polynomial) + binary BCH encoder/decoder |
@@ -413,9 +413,9 @@ still marked as not yet tested on real GPU hardware:
 
 | Repo | Repo status | Registry status |
 |---|---|---|
-| [`vani-cuda`](https://github.com/enthusiasticgeek/vani-cuda) | ✅ v0.1.0 implemented, pushed, tutorial site live | ✅ published 0.1.0 (2026-12-25), not yet tested on real GPU hardware |
-| [`vani-rocm`](https://github.com/enthusiasticgeek/vani-rocm) | ✅ v0.1.0 implemented, pushed, tutorial site live | ✅ published 0.1.0 (2026-12-25), not yet tested on real GPU hardware |
-| [`vani-tensorrt`](https://github.com/enthusiasticgeek/vani-tensorrt) | ✅ v0.1.0 implemented, pushed, tutorial site live | ✅ published 0.1.0 (2026-12-25), not yet tested on real GPU hardware |
+| [`vani-cuda`](https://github.com/enthusiasticgeek/vani-cuda) | ✅ v0.1.0 implemented, pushed, tutorial site live | ✅ published 0.1.1 (2026-12-25); needs validation on a real accelerator |
+| [`vani-rocm`](https://github.com/enthusiasticgeek/vani-rocm) | ✅ v0.1.0 implemented, pushed, tutorial site live | ✅ published 0.1.1 (2026-12-25); needs validation on a real accelerator |
+| [`vani-tensorrt`](https://github.com/enthusiasticgeek/vani-tensorrt) | ✅ v0.1.0 implemented, pushed, tutorial site live | ✅ published 0.1.1 (2026-12-25); needs validation on a real accelerator |
 
 All three target **2026-era SDKs and GPU generations exclusively, by
 explicit design direction -- no backward compatibility with older
