@@ -12,6 +12,12 @@ on:
     branches: [main]
     paths: ["index/**", "tools/targets_check.sh", ".github/workflows/targets.yml"]
 
+# Several index lines are often published back to back; only the newest
+# state needs testing.
+concurrency:
+  group: targets-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   targets:
     name: ${{ matrix.target }}
