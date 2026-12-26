@@ -511,7 +511,7 @@ symbolic = { registry = "kosh", version = "^0.7" }
 
 ## ml
 
-**Version:** 0.6.2 &nbsp;|&nbsp; **Deps:** probability ^0.4, optimize ^0.1 (real registry dependencies)
+**Version:** 0.6.3 &nbsp;|&nbsp; **Deps:** probability ^0.4, optimize ^0.1 (real registry dependencies)
 
 Machine learning library for the vāṇī compiler. Staged: classical ML
 first (v0.1.0-v0.2.0), then a full autodiff/neural-net engine on top
