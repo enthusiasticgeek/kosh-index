@@ -717,13 +717,14 @@ tls13 = { registry = "kosh", version = "^0.2" }
 
 ## ssh
 
-**Version:** 0.2.2 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash, curve25519, chacha20_poly1305)
+**Version:** 0.2.3 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash, curve25519, chacha20_poly1305)
 
 SSH-2.0 transport + userauth + connection protocol (curve25519-sha256 KEX, ssh-ed25519 host key, chacha20-poly1305@openssh.com, publickey auth), pure vani, hardware-agnostic, heap-pointer API. Extracted for DhruvaOS's Pi 1 kernel, verified against a real OpenSSH client.
 
 - **Repository:** [enthusiasticgeek/vani-ssh](https://github.com/enthusiasticgeek/vani-ssh)
 - **Checksum (0.1.0):** `5dd2a272…10fd40`
 - **Checksum (0.2.0):** `ad5199a2…af6a55`
+- **Checksum (0.2.3):** `6bf0494c…15ecb3bd`
 
 ```toml
 [deps]
@@ -801,12 +802,13 @@ ieee80211 = { registry = "kosh", version = "^0.2" }
 
 ## json
 
-**Version:** 0.1.1 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.1.2 &nbsp;|&nbsp; **Deps:** none
 
 Bounded, heap-free JSON (RFC 8259) pull parser and writer, plus NDJSON line framing. Strict validation (numbers, escapes, UTF-8 per RFC 3629, I-JSON surrogate pairs), no recursion (explicit depth stack, depth <= 64), every call WCET- and stack-bounded. Works on caller buffers through the byte-accessor contract (`buf_read_byte`/`buf_write_byte`, 40 cycles / 64 bytes declared). Streaming output through a small buffer (`json_w_drain`, 0.1.1). Differential-tested against Python's json (12,000 documents, 0 disagreements).
 
 - **Repository:** [enthusiasticgeek/vani-json](https://github.com/enthusiasticgeek/vani-json)
 - **Checksum (0.1.1):** `10517a6d…6b40dacf`
+- **Checksum (0.1.2):** `5292d8cf…c858dd59cf`
 
 ```toml
 [deps]
