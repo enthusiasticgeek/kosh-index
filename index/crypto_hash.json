@@ -1,3 +1,4 @@
 {"cksum":"cae312260d48e24a517fe8585211003335df7af68b0739e6677515ec4107e7bf","deps":[],"name":"crypto_hash","version":"0.3.0","yanked":false}
 {"cksum":"d73c40526840f6f78f4545a75ea2f3f5a4f02baf9d8646e2b0f7ba19f68b5f6e","deps":[],"name":"crypto_hash","version":"0.3.1","yanked":false}
 {"cksum":"cd0fcb09d8b7ad000c383fbf9754dbfccbbc1aff0919cf563b814282f0494546","deps":[],"name":"crypto_hash","version":"0.4.0","yanked":false}
+{"cksum":"679bdc58390538adaa0a1e0e3369b7e22d9c545aa120ce117b2403252579e0b7","deps":[],"name":"crypto_hash","version":"0.5.0","yanked":false}
