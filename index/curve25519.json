@@ -1,2 +1,3 @@
 {"cksum":"0cda6e3c61e0688b74672446ccc42ecf3edd29f39b27d976e9acbcb04d575e20","deps":[],"name":"curve25519","version":"0.2.0","yanked":false}
 {"cksum":"ff19ce281b9186b2842132bd7010e248f9d59a6fc0cdae1f2911d4ae28da69f0","deps":[],"name":"curve25519","version":"0.2.1","yanked":false}
+{"cksum":"898ad9b81db4d3c361290dca3c5cf79bdf08cdd3c10f44f42a6996c77ce4f7eb","deps":[],"name":"curve25519","version":"0.3.0","yanked":false}
