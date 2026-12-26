@@ -293,7 +293,7 @@ algebra = { registry = "kosh", version = "^0.1" }
 
 ## sparse
 
-**Version:** 0.1.5 &nbsp;|&nbsp; **Deps:** matrix ^0.2 (test/interop only, not used by src/lib.vani itself)
+**Version:** 0.1.6 &nbsp;|&nbsp; **Deps:** matrix ^0.2 (test/interop only, not used by src/lib.vani itself)
 
 Sparse matrix format and operations library for the vāṇī compiler. Two
 struct types: `SparseCOO` (easy to build incrementally) and `SparseCSR`
@@ -410,7 +410,7 @@ interval = { registry = "kosh", version = "^0.1" }
 
 ## bignum
 
-**Version:** 0.2.2 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.2.3 &nbsp;|&nbsp; **Deps:** none
 
 Arbitrary-precision integer library for the vāṇī compiler -- numeric
 foundation for the symbolic-math tier (`symbolic`, below). `BigInt` owns a `Vec<i64>`
@@ -617,7 +617,7 @@ crypto_hash = { registry = "kosh", version = "^0.4" }
 
 ## curve25519
 
-**Version:** 0.3.0 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash)
+**Version:** 0.3.1 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash)
 
 field25519 (GF(2^255-19)), X25519 (RFC 7748), and Ed25519 (RFC 8032, unbounded-length msg via streaming SHA-512), pure vani, hardware-agnostic and heap-free. core.vani variant for consumers with a naming conflict. Extracted from DhruvaOS's Pi 4/5 port so any consumer can share one implementation.
 
@@ -765,7 +765,7 @@ http = { registry = "kosh", version = "^0.1" }
 
 ## mqtt
 
-**Version:** 0.4.0 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.4.1 &nbsp;|&nbsp; **Deps:** none
 
 Minimal MQTT v3.1.1 build+parse (CONNECT/CONNACK, PUBLISH/SUBSCRIBE/SUBACK at QoS 0/1/2 -- PUBACK for QoS 1, full PUBREC/PUBREL/PUBCOMP handshake for QoS 2 -- PINGREQ/PINGRESP, DISCONNECT; no retained/will messages, no username/password auth), pure vani, hardware-agnostic and heap-free. Operates on a standalone [u8;512] buffer, same bounded-message precedent as DHCP/HTTP. Transport-agnostic -- pairs with an existing TLS 1.3 stack or plain TCP.
 

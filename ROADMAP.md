@@ -42,14 +42,14 @@ including each package's hardware/API-verification caveats).
 | [tensor](https://github.com/enthusiasticgeek/vani-tensor) | 0.1.5 | N-dimensional arrays: flat Vec<f64> + explicit shape encoding, shape/stride/index utilities, construction, reshape, elementwise arithmetic/reductions, last-axis broadcasting, general N-D axis permutation, contraction (via matrix's mat_mul_rect) |
 | [pde](https://github.com/enthusiasticgeek/vani-pde) | 0.1.6 | Finite-difference PDE solvers: 1D/2D Laplace-Poisson (elliptic, via matrix's mat_solve), 1D/2D heat (parabolic, explicit FTCS), 1D/2D wave (hyperbolic, explicit central-difference), Dirichlet BCs only |
 | [algebra](https://github.com/enthusiasticgeek/vani-algebra) | 0.1.6 | Polynomial root-finding (closed-form cubic; degree >= 4 via companion matrix + mat_eig_power + synthetic deflation + Newton polish, real roots only) and nonlinear equation systems (Newton-Raphson, analytic/finite-difference Jacobian, via mat_solve) |
-| [sparse](https://github.com/enthusiasticgeek/vani-sparse) | 0.1.5 | Sparse matrices: COO (build) / CSR (operate) formats, dense conversions, matvec (binary-search element lookup), transpose, scale, add, matmul (Gustavson's algorithm); every op cross-checked against the equivalent dense vani-matrix operation |
+| [sparse](https://github.com/enthusiasticgeek/vani-sparse) | 0.1.6 | Sparse matrices: COO (build) / CSR (operate) formats, dense conversions, matvec (binary-search element lookup), transpose, scale, add, matmul (Gustavson's algorithm); every op cross-checked against the equivalent dense vani-matrix operation |
 | [vectorcalc](https://github.com/enthusiasticgeek/vani-vectorcalc) | 0.1.5 | Vector calculus: gradient/divergence/curl/Laplacian (2D/3D, central differences), double/triple/line integrals via nested reuse of calculus's integrate_simpson; composed checks for curl(grad f)=0 and the 2D divergence theorem |
 | [discrete](https://github.com/enthusiasticgeek/vani-discrete) | 0.1.4 | Graph algorithms (Floyd-Warshall, Kosaraju SCC, Edmonds-Karp max-flow/min-cut, Kuhn's bipartite matching, greedy coloring) and combinatorics enumeration (permutations, combinations, subsets, partition counting), own adjacency-matrix encoding |
 | [interval](https://github.com/enthusiasticgeek/vani-interval) | 0.1.5 | Rigorous interval arithmetic (core arithmetic, elementary functions, set ops, interval-bisection root-finding returning every surviving candidate bracket) and first-order error propagation (single-var, n-var independent/covariance, closed-form sum/product/quotient shortcuts) |
 | [aes](https://github.com/enthusiasticgeek/vani-aes) | 0.3.0 | AES-128 (FIPS-197) encrypt/decrypt incl. a bitsliced constant-time S-box, RFC 3394 key wrap, AES-CMAC (RFC 4493) |
 | [chacha20_poly1305](https://github.com/enthusiasticgeek/vani-chacha20-poly1305) | 0.4.0 | ChaCha20, Poly1305 and the ChaCha20-Poly1305 AEAD (RFC 8439) and XChaCha20-Poly1305, one-shot, streaming and in-place slices |
 | [crypto_hash](https://github.com/enthusiasticgeek/vani-crypto-hash) | 0.4.0 | SHA-256, SHA-512, SHA-1 (FIPS 180-4), one-shot and streaming |
-| [curve25519](https://github.com/enthusiasticgeek/vani-curve25519) | 0.3.0 | GF(2^255-19) field, X25519 (RFC 7748), Ed25519 (RFC 8032) |
+| [curve25519](https://github.com/enthusiasticgeek/vani-curve25519) | 0.3.1 | GF(2^255-19) field, X25519 (RFC 7748), Ed25519 (RFC 8032) |
 | [p256](https://github.com/enthusiasticgeek/vani-p256) | 0.1.0 | NIST P-256 (secp256r1) ECDH: Montgomery field arithmetic, complete formulas, ladder, peer-point validation |
 | [slhdsa](https://github.com/enthusiasticgeek/vani-slhdsa) | 0.1.2 | SLH-DSA-SHA2-128s (FIPS 205) post-quantum signature verification |
 | [csprng](https://github.com/enthusiasticgeek/vani-csprng) | 0.1.1 | Hash-based (SHA-256) CSPRNG: reseed, generate, ratchet |
@@ -58,7 +58,7 @@ including each package's hardware/API-verification caveats).
 | [ssh](https://github.com/enthusiasticgeek/vani-ssh) | 0.2.2 | SSH-2.0 transport + userauth + connection (curve25519-sha256, ssh-ed25519, chacha20-poly1305@openssh.com), verified against OpenSSH |
 | [netstack](https://github.com/enthusiasticgeek/vani-netstack) | 0.8.1 | Hardware-agnostic network stack: packet filter, ARP, IPv4, UDP, TCP, DHCP, DNS |
 | [http](https://github.com/enthusiasticgeek/vani-http) | 0.1.0 | Minimal HTTP/1.1 request/response build + parse (Content-Length framing, no chunked) |
-| [mqtt](https://github.com/enthusiasticgeek/vani-mqtt) | 0.4.0 | Minimal MQTT v3.1.1 build + parse, QoS 0/1/2; CONNECT with will + credentials |
+| [mqtt](https://github.com/enthusiasticgeek/vani-mqtt) | 0.4.1 | Minimal MQTT v3.1.1 build + parse, QoS 0/1/2; CONNECT with will + credentials |
 | [json](https://github.com/enthusiasticgeek/vani-json) | 0.1.1 | Bounded, heap-free JSON (RFC 8259) pull parser + writer, NDJSON; strict, no recursion, WCET-bounded |
 | [blake2s](https://github.com/enthusiasticgeek/vani-blake2s) | 0.1.0 | BLAKE2s (RFC 7693), keyed, HMAC-BLAKE2s, WireGuard KDF; slices, bounded |
 | [cbor](https://github.com/enthusiasticgeek/vani-cbor) | 0.2.0 | Deterministic CBOR (RFC 8949) writer + bounded pull parser; strict (or opt-in lenient), no recursion |
@@ -72,9 +72,9 @@ including each package's hardware/API-verification caveats).
 | [galois](https://github.com/enthusiasticgeek/vani-galois) | 0.1.0 | Generic GF(2^m) arithmetic (caller-supplied degree and polynomial) + binary BCH encoder/decoder |
 | [gpio](https://github.com/enthusiasticgeek/vani-gpio) | 0.1.0 | SoC-agnostic GPIO pull-mode contract (none/down/up) |
 | [rpi-mmio](https://github.com/enthusiasticgeek/vani-rpi-mmio) | 0.1.0 | Compile-time-checked Raspberry Pi MMIO register-address constants (DHDL `#[mmio]`) |
-| [bignum](https://github.com/enthusiasticgeek/vani-bignum) | 0.2.2 | Arbitrary-precision integers and rationals |
+| [bignum](https://github.com/enthusiasticgeek/vani-bignum) | 0.2.3 | Arbitrary-precision integers and rationals |
 | [symbolic](https://github.com/enthusiasticgeek/vani-symbolic) | 0.7.2 | Expression trees, simplification, symbolic differentiation/integration, equation solving, factorization |
-| [ml](https://github.com/enthusiasticgeek/vani-ml) | 0.6.2 | Classical ML (regression, k-means, metrics), autodiff, neural networks |
+| [ml](https://github.com/enthusiasticgeek/vani-ml) | 0.6.3 | Classical ML (regression, k-means, metrics), autodiff, neural networks |
 
 ## Already covered by vani-compiler builtins (no package needed)
 
