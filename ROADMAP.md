@@ -46,11 +46,11 @@ including each package's hardware/API-verification caveats).
 | [vectorcalc](https://github.com/enthusiasticgeek/vani-vectorcalc) | 0.1.5 | Vector calculus: gradient/divergence/curl/Laplacian (2D/3D, central differences), double/triple/line integrals via nested reuse of calculus's integrate_simpson; composed checks for curl(grad f)=0 and the 2D divergence theorem |
 | [discrete](https://github.com/enthusiasticgeek/vani-discrete) | 0.1.4 | Graph algorithms (Floyd-Warshall, Kosaraju SCC, Edmonds-Karp max-flow/min-cut, Kuhn's bipartite matching, greedy coloring) and combinatorics enumeration (permutations, combinations, subsets, partition counting), own adjacency-matrix encoding |
 | [interval](https://github.com/enthusiasticgeek/vani-interval) | 0.1.5 | Rigorous interval arithmetic (core arithmetic, elementary functions, set ops, interval-bisection root-finding returning every surviving candidate bracket) and first-order error propagation (single-var, n-var independent/covariance, closed-form sum/product/quotient shortcuts) |
-| [aes](https://github.com/enthusiasticgeek/vani-aes) | 0.3.0 | AES-128 (FIPS-197) encrypt/decrypt incl. a bitsliced constant-time S-box, RFC 3394 key wrap, AES-CMAC (RFC 4493) |
+| [aes](https://github.com/enthusiasticgeek/vani-aes) | 0.4.0 | AES-128 (FIPS-197) encrypt/decrypt incl. a bitsliced constant-time S-box, RFC 3394 key wrap (fixed arrays and any-length slices), AES-CMAC (RFC 4493) |
 | [chacha20_poly1305](https://github.com/enthusiasticgeek/vani-chacha20-poly1305) | 0.4.0 | ChaCha20, Poly1305 and the ChaCha20-Poly1305 AEAD (RFC 8439) and XChaCha20-Poly1305, one-shot, streaming and in-place slices |
-| [crypto_hash](https://github.com/enthusiasticgeek/vani-crypto-hash) | 0.4.0 | SHA-256, SHA-512, SHA-1 (FIPS 180-4), one-shot and streaming |
+| [crypto_hash](https://github.com/enthusiasticgeek/vani-crypto-hash) | 0.5.0 | SHA-256, SHA-512, SHA-1 (FIPS 180-4), one-shot and streaming; HMAC-SHA-256 (RFC 2104) on slices |
 | [curve25519](https://github.com/enthusiasticgeek/vani-curve25519) | 0.3.1 | GF(2^255-19) field, X25519 (RFC 7748), Ed25519 (RFC 8032) |
-| [p256](https://github.com/enthusiasticgeek/vani-p256) | 0.1.0 | NIST P-256 (secp256r1) ECDH: Montgomery field arithmetic, complete formulas, ladder, peer-point validation |
+| [p256](https://github.com/enthusiasticgeek/vani-p256) | 0.2.0 | NIST P-256 (secp256r1) ECDH: Montgomery field arithmetic, complete formulas, ladder, peer-point validation; group operations for PAKEs (point add/negate, point from x, square test, scalar add mod n) |
 | [slhdsa](https://github.com/enthusiasticgeek/vani-slhdsa) | 0.1.2 | SLH-DSA-SHA2-128s (FIPS 205) post-quantum signature verification |
 | [csprng](https://github.com/enthusiasticgeek/vani-csprng) | 0.1.1 | Hash-based (SHA-256) CSPRNG: reseed, generate, ratchet |
 | [pki](https://github.com/enthusiasticgeek/vani-pki) | 0.2.1 | Raw public-key trust (compile-time-pinned key, no X.509/CA chain) |
@@ -64,6 +64,7 @@ including each package's hardware/API-verification caveats).
 | [cbor](https://github.com/enthusiasticgeek/vani-cbor) | 0.2.0 | Deterministic CBOR (RFC 8949) writer + bounded pull parser; strict (or opt-in lenient), no recursion |
 | [cose](https://github.com/enthusiasticgeek/vani-cose) | 0.1.0 | COSE_Sign1 (RFC 9052) parse, Sig_structure, encode; signature primitive left to the caller |
 | [suit](https://github.com/enthusiasticgeek/vani-suit) | 0.1.0 | SUIT firmware-update envelope parser (draft-ietf-suit-manifest-38); refuses what it does not model |
+| [ber](https://github.com/enthusiasticgeek/vani-ber) | 0.1.0 | ASN.1 BER reader / DER writer (X.690): TLV, INTEGER to 2^64-1, OID, constructed values with back-patched lengths; no recursion, no indefinite lengths |
 | [cuda](https://github.com/enthusiasticgeek/vani-cuda) | 0.1.1 | CUDA Runtime API bindings (FFI); not yet tested on real GPU hardware |
 | [rocm](https://github.com/enthusiasticgeek/vani-rocm) | 0.1.1 | HIP/ROCm Runtime API bindings (FFI); not yet tested on real GPU hardware |
 | [tensorrt](https://github.com/enthusiasticgeek/vani-tensorrt) | 0.1.1 | TensorRT inference bindings (C++ shim); not yet tested on real GPU hardware |

@@ -566,17 +566,18 @@ ml = { registry = "kosh", version = "^0.6" }
 
 ## aes
 
-**Version:** 0.3.0 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.4.0 &nbsp;|&nbsp; **Deps:** none
 
 AES-128 (FIPS-197), pure vani, hardware-agnostic and heap-free -- fixed-size array parameters, no allocator, no extern "C" dependency. Block cipher (encrypt AND decrypt -- decrypt added new, since every prior consumer only ever needed CTR-mode/CBC-MAC encryption) plus RFC 3394 AES Key Wrap/Unwrap and RFC 4493 AES-CMAC, built on the same block cipher; constant-time bitsliced S-box. Extracted from DhruvaOS's own encrypt-only implementation so any consumer can share one implementation.
 
 - **Repository:** [enthusiasticgeek/vani-aes](https://github.com/enthusiasticgeek/vani-aes)
 - **Checksum (0.1.0):** `03e122df…14649c`
 - **Checksum (0.2.0):** `dbb79920…4c138f`
+- **Checksum (0.4.0):** `a3f33639…3272b5`
 
 ```toml
 [deps]
-aes = { registry = "kosh", version = "^0.3" }
+aes = { registry = "kosh", version = "^0.4" }
 ```
 
 ---
@@ -600,17 +601,18 @@ chacha20_poly1305 = { registry = "kosh", version = "^0.4" }
 
 ## crypto_hash
 
-**Version:** 0.4.0 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.5.0 &nbsp;|&nbsp; **Deps:** none
 
 SHA-256, SHA-512, and SHA-1 (FIPS 180-4), pure vani, hardware-agnostic and heap-free -- fixed-size array parameters, no allocator, no extern "C" dependency, one-shot and unbounded-length streaming APIs. Extracted from DhruvaOS's Pi 4/5 port so any consumer can share one implementation. SHA-1 added for legacy-protocol interop only (e.g. WPA2-PSK's own PBKDF2/PRF), not recommended for new designs.
 
 - **Repository:** [enthusiasticgeek/vani-crypto-hash](https://github.com/enthusiasticgeek/vani-crypto-hash)
 - **Checksum (0.3.0):** `cae31226…07e7bf`
 - **Checksum (0.3.1):** `d73c4052…8b5f6e`
+- **Checksum (0.5.0):** `679bdc58…79e0b7`
 
 ```toml
 [deps]
-crypto_hash = { registry = "kosh", version = "^0.4" }
+crypto_hash = { registry = "kosh", version = "^0.5" }
 ```
 
 ---
@@ -633,16 +635,17 @@ curve25519 = { registry = "kosh", version = "^0.3" }
 
 ## p256
 
-**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.2.0 &nbsp;|&nbsp; **Deps:** none
 
 NIST P-256 (secp256r1) ECDH, pure vani, heap-free and constant time in secret data: Montgomery field arithmetic on [u32; 8], complete projective addition formulas (Renes-Costello-Batina 2016), Montgomery ladder, mandatory peer-point validation. Written for Bluetooth LE Secure Connections in DhruvaOS.
 
 - **Repository:** [enthusiasticgeek/vani-p256](https://github.com/enthusiasticgeek/vani-p256)
 - **Checksum (0.1.0):** `8ec33fb7…d1c705`
+- **Checksum (0.2.0):** `52d455ab…d8ed25`
 
 ```toml
 [deps]
-p256 = { registry = "kosh", version = "^0.1" }
+p256 = { registry = "kosh", version = "^0.2" }
 ```
 
 ---
@@ -872,6 +875,22 @@ SUIT firmware-update envelope parser (draft-ietf-suit-manifest-38, the CBOR seri
 ```toml
 [deps]
 suit = { registry = "kosh", version = "^0.1" }
+```
+
+---
+
+## ber
+
+**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none
+
+Bounded, heap-free ASN.1 BER/DER (X.690) TLV reader and DER writer: INTEGER (signed and unsigned to 2^64-1), OCTET STRING, NULL, OBJECT IDENTIFIER, constructed values with back-patched lengths, high tag numbers. No recursion, no indefinite lengths. Pure vani on slices; written for the SNMPv3 agent in DhruvaOS.
+
+- **Repository:** [enthusiasticgeek/vani-ber](https://github.com/enthusiasticgeek/vani-ber)
+- **Checksum (0.1.0):** `47081de4…7b97df`
+
+```toml
+[deps]
+ber = { registry = "kosh", version = "^0.1" }
 ```
 
 ---
