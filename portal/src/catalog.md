@@ -566,7 +566,7 @@ ml = { registry = "kosh", version = "^0.6" }
 
 ## aes
 
-**Version:** 0.2.0 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.3.0 &nbsp;|&nbsp; **Deps:** none
 
 AES-128 (FIPS-197), pure vani, hardware-agnostic and heap-free -- fixed-size array parameters, no allocator, no extern "C" dependency. Block cipher (encrypt AND decrypt -- decrypt added new, since every prior consumer only ever needed CTR-mode/CBC-MAC encryption) plus RFC 3394 AES Key Wrap/Unwrap and RFC 4493 AES-CMAC, built on the same block cipher; constant-time bitsliced S-box. Extracted from DhruvaOS's own encrypt-only implementation so any consumer can share one implementation.
 
@@ -576,14 +576,14 @@ AES-128 (FIPS-197), pure vani, hardware-agnostic and heap-free -- fixed-size arr
 
 ```toml
 [deps]
-aes = { registry = "kosh", version = "^0.2" }
+aes = { registry = "kosh", version = "^0.3" }
 ```
 
 ---
 
 ## chacha20_poly1305
 
-**Version:** 0.2.1 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.3.0 &nbsp;|&nbsp; **Deps:** none
 
 ChaCha20 (RFC 8439), Poly1305, and the ChaCha20-Poly1305 AEAD construction, pure vani, hardware-agnostic and heap-free -- fixed-size array parameters, no allocator, no extern "C" dependency, one-shot (512-byte cap) and unbounded-length streaming APIs. Extracted from DhruvaOS's Pi 1 kernel (the only crypto primitive in the roadmap with no Pi 4/5-side counterpart to extract from).
 
@@ -593,14 +593,14 @@ ChaCha20 (RFC 8439), Poly1305, and the ChaCha20-Poly1305 AEAD construction, pure
 
 ```toml
 [deps]
-chacha20_poly1305 = { registry = "kosh", version = "^0.2" }
+chacha20_poly1305 = { registry = "kosh", version = "^0.3" }
 ```
 
 ---
 
 ## crypto_hash
 
-**Version:** 0.3.1 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.4.0 &nbsp;|&nbsp; **Deps:** none
 
 SHA-256, SHA-512, and SHA-1 (FIPS 180-4), pure vani, hardware-agnostic and heap-free -- fixed-size array parameters, no allocator, no extern "C" dependency, one-shot and unbounded-length streaming APIs. Extracted from DhruvaOS's Pi 4/5 port so any consumer can share one implementation. SHA-1 added for legacy-protocol interop only (e.g. WPA2-PSK's own PBKDF2/PRF), not recommended for new designs.
 
@@ -610,14 +610,14 @@ SHA-256, SHA-512, and SHA-1 (FIPS 180-4), pure vani, hardware-agnostic and heap-
 
 ```toml
 [deps]
-crypto_hash = { registry = "kosh", version = "^0.3" }
+crypto_hash = { registry = "kosh", version = "^0.4" }
 ```
 
 ---
 
 ## curve25519
 
-**Version:** 0.2.1 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash)
+**Version:** 0.3.0 &nbsp;|&nbsp; **Deps:** none (vendors crypto_hash)
 
 field25519 (GF(2^255-19)), X25519 (RFC 7748), and Ed25519 (RFC 8032, unbounded-length msg via streaming SHA-512), pure vani, hardware-agnostic and heap-free. core.vani variant for consumers with a naming conflict. Extracted from DhruvaOS's Pi 4/5 port so any consumer can share one implementation.
 
@@ -626,7 +626,7 @@ field25519 (GF(2^255-19)), X25519 (RFC 7748), and Ed25519 (RFC 8032, unbounded-l
 
 ```toml
 [deps]
-curve25519 = { registry = "kosh", version = "^0.2" }
+curve25519 = { registry = "kosh", version = "^0.3" }
 ```
 
 ---
