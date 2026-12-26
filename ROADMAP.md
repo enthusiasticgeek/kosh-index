@@ -55,11 +55,11 @@ including each package's hardware/API-verification caveats).
 | [csprng](https://github.com/enthusiasticgeek/vani-csprng) | 0.1.1 | Hash-based (SHA-256) CSPRNG: reseed, generate, ratchet |
 | [pki](https://github.com/enthusiasticgeek/vani-pki) | 0.2.1 | Raw public-key trust (compile-time-pinned key, no X.509/CA chain) |
 | [tls13](https://github.com/enthusiasticgeek/vani-tls13) | 0.2.2 | TLS 1.3 handshake + record layer (CHACHA20_POLY1305_SHA256, X25519, Ed25519, RFC 7250 raw public keys) |
-| [ssh](https://github.com/enthusiasticgeek/vani-ssh) | 0.2.2 | SSH-2.0 transport + userauth + connection (curve25519-sha256, ssh-ed25519, chacha20-poly1305@openssh.com), verified against OpenSSH |
+| [ssh](https://github.com/enthusiasticgeek/vani-ssh) | 0.2.3 | SSH-2.0 transport + userauth + connection (curve25519-sha256, ssh-ed25519, chacha20-poly1305@openssh.com), verified against OpenSSH |
 | [netstack](https://github.com/enthusiasticgeek/vani-netstack) | 0.8.1 | Hardware-agnostic network stack: packet filter, ARP, IPv4, UDP, TCP, DHCP, DNS |
 | [http](https://github.com/enthusiasticgeek/vani-http) | 0.1.0 | Minimal HTTP/1.1 request/response build + parse (Content-Length framing, no chunked) |
 | [mqtt](https://github.com/enthusiasticgeek/vani-mqtt) | 0.4.1 | Minimal MQTT v3.1.1 build + parse, QoS 0/1/2; CONNECT with will + credentials |
-| [json](https://github.com/enthusiasticgeek/vani-json) | 0.1.1 | Bounded, heap-free JSON (RFC 8259) pull parser + writer, NDJSON; strict, no recursion, WCET-bounded |
+| [json](https://github.com/enthusiasticgeek/vani-json) | 0.1.2 | Bounded, heap-free JSON (RFC 8259) pull parser + writer, NDJSON; strict, no recursion, WCET-bounded |
 | [blake2s](https://github.com/enthusiasticgeek/vani-blake2s) | 0.1.0 | BLAKE2s (RFC 7693), keyed, HMAC-BLAKE2s, WireGuard KDF; slices, bounded |
 | [cbor](https://github.com/enthusiasticgeek/vani-cbor) | 0.2.0 | Deterministic CBOR (RFC 8949) writer + bounded pull parser; strict (or opt-in lenient), no recursion |
 | [cose](https://github.com/enthusiasticgeek/vani-cose) | 0.1.0 | COSE_Sign1 (RFC 9052) parse, Sig_structure, encode; signature primitive left to the caller |
