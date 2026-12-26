@@ -47,7 +47,7 @@ including each package's hardware/API-verification caveats).
 | [discrete](https://github.com/enthusiasticgeek/vani-discrete) | 0.1.4 | Graph algorithms (Floyd-Warshall, Kosaraju SCC, Edmonds-Karp max-flow/min-cut, Kuhn's bipartite matching, greedy coloring) and combinatorics enumeration (permutations, combinations, subsets, partition counting), own adjacency-matrix encoding |
 | [interval](https://github.com/enthusiasticgeek/vani-interval) | 0.1.5 | Rigorous interval arithmetic (core arithmetic, elementary functions, set ops, interval-bisection root-finding returning every surviving candidate bracket) and first-order error propagation (single-var, n-var independent/covariance, closed-form sum/product/quotient shortcuts) |
 | [aes](https://github.com/enthusiasticgeek/vani-aes) | 0.3.0 | AES-128 (FIPS-197) encrypt/decrypt incl. a bitsliced constant-time S-box, RFC 3394 key wrap, AES-CMAC (RFC 4493) |
-| [chacha20_poly1305](https://github.com/enthusiasticgeek/vani-chacha20-poly1305) | 0.3.0 | ChaCha20, Poly1305 and the ChaCha20-Poly1305 AEAD (RFC 8439), one-shot and streaming |
+| [chacha20_poly1305](https://github.com/enthusiasticgeek/vani-chacha20-poly1305) | 0.4.0 | ChaCha20, Poly1305 and the ChaCha20-Poly1305 AEAD (RFC 8439) and XChaCha20-Poly1305, one-shot, streaming and in-place slices |
 | [crypto_hash](https://github.com/enthusiasticgeek/vani-crypto-hash) | 0.4.0 | SHA-256, SHA-512, SHA-1 (FIPS 180-4), one-shot and streaming |
 | [curve25519](https://github.com/enthusiasticgeek/vani-curve25519) | 0.3.0 | GF(2^255-19) field, X25519 (RFC 7748), Ed25519 (RFC 8032) |
 | [p256](https://github.com/enthusiasticgeek/vani-p256) | 0.1.0 | NIST P-256 (secp256r1) ECDH: Montgomery field arithmetic, complete formulas, ladder, peer-point validation |

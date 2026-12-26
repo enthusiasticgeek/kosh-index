@@ -583,7 +583,7 @@ aes = { registry = "kosh", version = "^0.3" }
 
 ## chacha20_poly1305
 
-**Version:** 0.3.0 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.4.0 &nbsp;|&nbsp; **Deps:** none
 
 ChaCha20 (RFC 8439), Poly1305, and the ChaCha20-Poly1305 AEAD construction, pure vani, hardware-agnostic and heap-free -- fixed-size array parameters, no allocator, no extern "C" dependency, one-shot (512-byte cap) and unbounded-length streaming APIs. Extracted from DhruvaOS's Pi 1 kernel (the only crypto primitive in the roadmap with no Pi 4/5-side counterpart to extract from).
 
@@ -593,7 +593,7 @@ ChaCha20 (RFC 8439), Poly1305, and the ChaCha20-Poly1305 AEAD construction, pure
 
 ```toml
 [deps]
-chacha20_poly1305 = { registry = "kosh", version = "^0.3" }
+chacha20_poly1305 = { registry = "kosh", version = "^0.4" }
 ```
 
 ---
