@@ -635,17 +635,18 @@ curve25519 = { registry = "kosh", version = "^0.3" }
 
 ## p256
 
-**Version:** 0.2.0 &nbsp;|&nbsp; **Deps:** none
+**Version:** 0.3.0 &nbsp;|&nbsp; **Deps:** none
 
 NIST P-256 (secp256r1) ECDH, pure vani, heap-free and constant time in secret data: Montgomery field arithmetic on [u32; 8], complete projective addition formulas (Renes-Costello-Batina 2016), Montgomery ladder, mandatory peer-point validation. Written for Bluetooth LE Secure Connections in DhruvaOS.
 
 - **Repository:** [enthusiasticgeek/vani-p256](https://github.com/enthusiasticgeek/vani-p256)
 - **Checksum (0.1.0):** `8ec33fb7…d1c705`
 - **Checksum (0.2.0):** `52d455ab…d8ed25`
+- **Checksum (0.3.0):** `de0b4eb7…a62666`
 
 ```toml
 [deps]
-p256 = { registry = "kosh", version = "^0.2" }
+p256 = { registry = "kosh", version = "^0.3" }
 ```
 
 ---

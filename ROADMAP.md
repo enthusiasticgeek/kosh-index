@@ -50,7 +50,7 @@ including each package's hardware/API-verification caveats).
 | [chacha20_poly1305](https://github.com/enthusiasticgeek/vani-chacha20-poly1305) | 0.4.0 | ChaCha20, Poly1305 and the ChaCha20-Poly1305 AEAD (RFC 8439) and XChaCha20-Poly1305, one-shot, streaming and in-place slices |
 | [crypto_hash](https://github.com/enthusiasticgeek/vani-crypto-hash) | 0.5.0 | SHA-256, SHA-512, SHA-1 (FIPS 180-4), one-shot and streaming; HMAC-SHA-256 (RFC 2104) on slices |
 | [curve25519](https://github.com/enthusiasticgeek/vani-curve25519) | 0.3.1 | GF(2^255-19) field, X25519 (RFC 7748), Ed25519 (RFC 8032) |
-| [p256](https://github.com/enthusiasticgeek/vani-p256) | 0.2.0 | NIST P-256 (secp256r1) ECDH: Montgomery field arithmetic, complete formulas, ladder, peer-point validation; group operations for PAKEs (point add/negate, point from x, square test, scalar add mod n) |
+| [p256](https://github.com/enthusiasticgeek/vani-p256) | 0.3.0 | NIST P-256 (secp256r1) ECDH: Montgomery field arithmetic, complete formulas, ladder, peer-point validation; group operations for PAKEs (point add/negate, point from x, square test, scalar add mod n); fast blinded-use Legendre symbol (binary Jacobi), x^3-3x+b, mul mod p |
 | [slhdsa](https://github.com/enthusiasticgeek/vani-slhdsa) | 0.1.2 | SLH-DSA-SHA2-128s (FIPS 205) post-quantum signature verification |
 | [csprng](https://github.com/enthusiasticgeek/vani-csprng) | 0.1.1 | Hash-based (SHA-256) CSPRNG: reseed, generate, ratchet |
 | [pki](https://github.com/enthusiasticgeek/vani-pki) | 0.2.1 | Raw public-key trust (compile-time-pinned key, no X.509/CA chain) |
