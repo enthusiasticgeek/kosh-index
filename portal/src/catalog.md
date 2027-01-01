@@ -207,6 +207,22 @@ sbc = { registry = "kosh", version = "^0.1" }
 
 ---
 
+## vad
+
+**Version:** 0.1.0 &nbsp;|&nbsp; **Deps:** none
+
+Energy-based voice activity detection (speech / silence segmentation of an audio stream), pure vani, hardware-agnostic, heap-free, integer only: caller-owned [i32; 24] state, a self-calibrating noise floor (down fast, up slowly, so a steady fan is learned and does not hold it in speech), onset / hangover / maximum-length block counts, and a bounded mean-square energy helper for 16-bit samples. O(1) per block with `#[bounded_stack]`/`#[wcet]` on every function. Written for the DhruvaOS voice assistant.
+
+- **Repository:** [enthusiasticgeek/vani-vad](https://github.com/enthusiasticgeek/vani-vad)
+- **Checksum (0.1.0):** `542a0af6…a94417`
+
+```toml
+[deps]
+vad = { registry = "kosh", version = "^0.1" }
+```
+
+---
+
 ## tensor
 
 **Version:** 0.1.5 &nbsp;|&nbsp; **Deps:** matrix ^0.2 (real registry dependency)
